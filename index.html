@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guía Lisboa Navidad 2026 · Hotel Turim Av. Liberdade</title>
+  <title>Lisboa Navidad 2026 · Guía Sin Madrugar</title>
   <style>
     :root {
-      --bg: #f6f5f0;
+      --bg: #f5f4ef;
       --card: #ffffff;
-      --primary: #0f4c5c;      /* Azul azulejo portugués */
-      --accent: #c83e2b;       /* Rojo navideño / tejado lisboeta */
-      --yellow: #e3a018;       /* Amarillo Tranvía 28 */
-      --green: #2a7f62;
+      --primary: #0f4c5c;
+      --accent: #c83e2b;
+      --yellow: #e3a018;
+      --purple: #5a3e7a;
+      --green: #237a57;
       --text: #1f2933;
-      --muted: #616e7c;
+      --muted: #52606d;
       --border: #e4e7eb;
     }
 
@@ -24,58 +25,45 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 80px;
+      padding-bottom: 70px;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, #173742 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, #16323b 100%);
       color: white;
-      padding: 22px 16px 18px;
+      padding: 20px 14px 16px;
       text-align: center;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.16);
     }
 
-    header h1 {
-      font-size: 1.3rem;
-      letter-spacing: -0.3px;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      font-size: 0.82rem;
-      opacity: 0.9;
-    }
+    header h1 { font-size: 1.25rem; margin-bottom: 3px; }
+    header p { font-size: 0.8rem; opacity: 0.9; }
 
     .hotel-bar {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      background: rgba(255,255,255,0.14);
-      padding: 6px 12px;
+      gap: 6px;
+      margin-top: 9px;
+      background: rgba(255,255,255,0.15);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #fff;
       text-decoration: none;
       border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
 
-    /* Pestañas de días */
     .day-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .day-tabs::-webkit-scrollbar { display: none; }
@@ -88,38 +76,21 @@
       padding: 9px 14px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.2s ease;
     }
-
-    .day-tab .d-num {
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--primary);
-      display: block;
-    }
-
-    .day-tab .d-date {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
+    .day-tab .d-num { font-weight: 700; font-size: 0.85rem; color: var(--primary); display: block; }
+    .day-tab .d-date { font-size: 0.74rem; color: var(--muted); }
     .day-tab.active {
       background: var(--primary);
       border-color: var(--primary);
-      box-shadow: 0 4px 10px rgba(15, 76, 92, 0.25);
+      box-shadow: 0 4px 10px rgba(15,76,92,0.25);
     }
+    .day-tab.active .d-num, .day-tab.active .d-date { color: #fff; }
 
-    .day-tab.active .d-num,
-    .day-tab.active .d-date {
-      color: #fff;
-    }
-
-    /* Resumen y progreso */
     .summary-box {
       background: var(--card);
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -127,70 +98,54 @@
       align-items: center;
       gap: 10px;
     }
-
-    .summary-title h2 {
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    .summary-title p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .summary-title h2 { font-size: 1.02rem; color: var(--primary); }
+    .summary-title p { font-size: 0.8rem; color: var(--muted); }
 
     .progress-pill {
-      background: #eef6f4;
+      background: #e6f4ea;
       color: var(--green);
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 6px 12px;
+      font-size: 0.78rem;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
-    /* Filtros rápidos */
     .filters {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 14px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
-
     .filter-btn {
+      flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       cursor: pointer;
       font-weight: 600;
     }
-
     .filter-btn.active {
       background: var(--yellow);
       border-color: var(--yellow);
       color: #111;
     }
 
-    /* Tarjetas de parada */
     .stop-card {
       background: var(--card);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
-      transition: opacity 0.2s ease;
     }
-
-    .stop-card.done {
-      opacity: 0.62;
-      border-left-color: var(--green);
-      background: #fafafa;
-    }
-
-    .stop-card.christmas { border-left-color: var(--accent); }
-    .stop-card.secret { border-left-color: var(--yellow); }
+    .stop-card.done { opacity: 0.6; border-left-color: var(--green); background: #fafafa; }
+    .stop-card.meal { border-left-color: #d97706; background: #fffdf8; }
+    .stop-card.siesta { border-left-color: var(--purple); background: #fcfaff; }
+    .stop-card.night { border-left-color: var(--accent); }
 
     .stop-header {
       display: flex;
@@ -204,37 +159,17 @@
       background: #edf2f7;
       color: var(--primary);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 3px 9px;
       border-radius: 6px;
       display: inline-block;
       margin-bottom: 4px;
     }
+    .stop-card.meal .time-badge { background: #fef3c7; color: #92400e; }
+    .stop-card.siesta .time-badge { background: #ede9fe; color: var(--purple); }
+    .stop-card.night .time-badge { background: #fde8e8; color: #b91c1c; }
 
-    .tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .tag-free { background: #e6f4ea; color: #1e7e34; }
-    .tag-cost { background: #fff3cd; color: #856404; }
-    .tag-route { background: #e8f0fe; color: #1a56db; }
-    .tag-xmas { background: #fde8e8; color: #c81e1e; }
-    .tag-secret { background: #fef3c7; color: #92400e; }
-
-    .stop-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .stop-title { font-size: 0.98rem; font-weight: 700; }
 
     .check-btn {
       width: 28px;
@@ -250,211 +185,195 @@
       font-size: 0.9rem;
       color: white;
     }
+    .stop-card.done .check-btn { background: var(--green); border-color: var(--green); }
 
-    .stop-card.done .check-btn {
-      background: var(--green);
-      border-color: var(--green);
-    }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag { font-size: 0.71rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .tag-route { background: #e8f0fe; color: #1a56db; }
+    .tag-free { background: #e6f4ea; color: #1e7e34; }
+    .tag-cost { background: #fff3cd; color: #856404; }
 
-    .stop-desc {
-      font-size: 0.88rem;
-      color: #3e4c59;
-      margin-bottom: 12px;
-    }
+    .stop-desc { font-size: 0.86rem; color: #3e4c59; margin-bottom: 11px; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
+    /* Selector Siesta vs Sin Siesta */
+    .siesta-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin: 10px 0 12px;
+      background: #f1ecf8;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    .siesta-opt {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple);
+      cursor: pointer;
+    }
+    .siesta-opt.active {
+      background: var(--purple);
+      color: white;
+      box-shadow: 0 2px 6px rgba(90,62,122,0.25);
     }
 
+    /* Niveles de restaurantes dentro de Desayuno / Comida / Cena */
+    .tiers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .tier-item {
+      background: #ffffff;
+      border: 1px solid #f0e4cc;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+    .tier-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .tb-cheap { background: #dcfce7; color: #166534; }
+    .tb-mid { background: #dbeafe; color: #1e40af; }
+    .tb-fancy { background: #fae8ff; color: #86198f; }
+
+    .tier-price { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+    .tier-name { font-weight: 700; font-size: 0.88rem; color: var(--primary); margin-bottom: 2px; }
+    .tier-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 7px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .map-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       background: var(--primary);
       color: white;
     }
-
     .map-link.secondary {
       background: #f1f5f9;
       color: var(--primary);
       border: 1px solid #cbd5e1;
     }
 
-    /* Sección de Tascas y Bares del día */
-    .food-section {
-      background: #fffdf9;
-      border: 1px solid #f3e3c3;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 20px;
-    }
-
-    .food-section h3 {
-      font-size: 1rem;
-      color: #8c4a08;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .food-card {
-      padding: 12px 0;
-      border-bottom: 1px dashed #e6d5b8;
-    }
-    .food-card:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .food-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .food-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .food-price {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    .food-zone {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .food-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    /* Tips prácticos */
     .tips-banner {
       margin-top: 18px;
       background: #eef4f7;
       border-radius: 12px;
       padding: 14px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #243b53;
     }
-    .tips-banner strong { color: var(--primary); }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🎄 Lisboa Auténtica & Navidad 2026</h1>
-  <p>4 – 8 Diciembre 2026 · Rutas, Precios y Tascas Locales</p>
-  <a class="hotel-bar" href="https://www.google.com/maps/search/?api=1&query=TURIM+Av.+Liberdade+Hotel+Lisboa" target="_blank" rel="noopener">
-    🏨 Base: Hotel Turim Av. Liberdade 247 (Ver en Maps)
+  <h1>🎄 Lisboa 2026 · Modo Vacaciones</h1>
+  <p>Sin madrugar (11:00+) · Siesta opcional · Gastro 3 niveles y Noche</p>
+  <a class="hotel-bar" href="https://www.google.com/maps/search/?api=1&query=TURIM+Av.+Liberdade+Hotel+Lisbon" target="_blank" rel="noopener">
+    🏨 Base: Hotel Turim Av. Liberdade 247 (Maps)
   </a>
 </header>
 
 <div class="container">
   <div class="day-tabs" id="dayTabs"></div>
-
   <div class="summary-box" id="daySummary"></div>
 
   <div class="filters">
     <button class="filter-btn active" onclick="setFilter('all', this)">Todo el día</button>
-    <button class="filter-btn" onclick="setFilter('free', this)">Solo Gratis</button>
-    <button class="filter-btn" onclick="setFilter('secret', this)">Sitios Curiosos</button>
-    <button class="filter-btn" onclick="setFilter('christmas', this)">Navidad y Luces</button>
+    <button class="filter-btn" onclick="setFilter('meal', this)">☕🍽️ Desayuno/Comida/Cena</button>
+    <button class="filter-btn" onclick="setFilter('visit', this)">🏛️ Visitas y Siesta</button>
+    <button class="filter-btn" onclick="setFilter('night', this)">🎄🍸 Luces y Noche</button>
   </div>
 
   <div id="stopsList"></div>
-  <div id="foodList"></div>
 
   <div class="tips-banner">
-    <strong>💡 Chuleta rápida anti-guiris:</strong><br>
-    • <strong>Tarjeta Navegante (Zapping):</strong> 0,50 € la tarjeta + recarga de saldo. Metro/Bus/Tranvía = 1,72 € · Ferry Cacilhas = 1,60 €.<br>
-    • <strong>Luces de Navidad:</strong> Se encienden a las 17:30 y apagan a las 00:00 (viernes/sábado a la 01:00).<br>
-    • <strong>El "Couvert":</strong> Pan, queso o aceitunas que ponen en mesa se cobran aparte; si no los quieres, pide que los retiren al sentarte.
+    <strong>💡 Claves para horarios españoles en Lisboa:</strong><br>
+    • <strong>Reservas:</strong> Para los sitios <em>Local Guay</em> o <em>Fancy</em> de las 14:15 y 21:15 (sobre todo viernes, sábado y lunes víspera de festivo), reservad unos días antes.<br>
+    • <strong>Transporte:</strong> Tarjeta Navegante con saldo Zapping = 1,72 € metro/bus · 1,60 € ferry. Por la noche (00:00-02:00) un Uber/Bolt entre zonas céntricas y vuestro hotel cuesta solo 5–7 € en total.<br>
+    • <strong>El Couvert:</strong> El pan, mantequilla o aceitunas que sacan sin pedir se cobran aparte; si no los queréis, pedid que los retiren.
   </div>
 </div>
 
 <script>
-const itineraryData = [
+const daysData = [
   {
     id: "d1",
     day: "Día 1",
     date: "Vie 4 Dic",
-    title: "Aterrizaje, Tasca de Barrio y Wonderland",
-    subtitle: "Llegada 20:05 · Noche junto a Marquês de Pombal",
-    stops: [
+    title: "Llegada, Cena Tardía y Wonderland",
+    subtitle: "Aterrizaje 20:05 · Cena 21:30 · Luces y copas hasta 01:30",
+    items: [
       {
-        id: "d1s1",
-        time: "20:40",
-        title: "Aeropuerto Humberto Delgado → Hotel Turim Av. Liberdade",
-        routeTime: "30 min en Metro",
-        cost: "1,72 € (Zapping) + 0,50 € tarjeta",
+        id: "d1_1",
+        cat: "visit",
+        time: "20:05 – 21:15",
+        title: "Aeropuerto → Hotel Turim Av. Liberdade",
+        route: "30 min Metro / 18 min Uber",
+        cost: "1,72 € Zapping (o ~12 € Uber)",
         isFree: false,
-        type: "normal",
-        desc: "Comprad la tarjeta Navegante con saldo Zapping en las máquinas del metro. Línea Roja hasta São Sebastião y transbordo a Línea Azul hasta Marquês de Pombal (el hotel está a 2 min a pie). En Uber/Bolt son 18 min (10-14 €).",
+        desc: "Comprad la tarjeta Navegante con saldo Zapping en el metro (Línea Roja a São Sebastião + Azul a Marquês de Pombal) o pedid un Uber/Bolt para plantar maletas rápido y salir a cenar.",
         routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Humberto+Delgado+Airport+Lisbon&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=transit",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=TURIM+Av.+Liberdade+Hotel+Lisbon"
       },
       {
-        id: "d1s2",
-        time: "21:30",
-        title: "Cena auténtica en Rua de Santa Marta",
-        routeTime: "6 min a pie desde el hotel",
-        cost: "14–18 € / pers.",
-        isFree: false,
-        type: "normal",
-        desc: "Evitad los restaurantes caros de la avenida principal y cruzad una calle hacia Rua de Santa Marta. O Cartaxinho abre viernes noche (cierra sábados), ideal para estrenarse con cocina casera portuguesa.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=O+Cartaxinho+Rua+de+Santa+Marta+20+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=O+Cartaxinho+Rua+de+Santa+Marta+20+Lisboa"
+        id: "d1_meal_dinner",
+        cat: "meal",
+        time: "21:30 – 23:00",
+        title: "🍽️ CENA DE ESTRENO (Zona Av. Liberdade / Santa Marta)",
+        route: "4–10 min a pie desde el hotel",
+        cost: "Cocinas abiertas hasta 23:00–00:00",
+        desc: "Opciones muy cerca del hotel ordenadas por presupuesto:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Tasca", price: "12–17 € / pers.", name: "O Cartaxinho (o Bonjardim)", desc: "O Cartaxinho (R. Santa Marta 20, hasta 23:00) tiene raciones enormes de brasa y azulejos. Bonjardim (hasta 23:30) es el clásico del pollo piri-piri.", url: "https://www.google.com/maps/search/?api=1&query=O+Cartaxinho+Rua+de+Santa+Marta+20+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "22–28 € / pers.", name: "Pica-Pau (Príncipe Real)", desc: "Cocina tradicional portuguesa con rollazo joven local (pica-pau de solomillo, croquetas, bacalao). Viernes abre cocina hasta las 00:00.", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Pica+Pau+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "50–70 € / pers.", name: "JNcQUOI Avenida (o Solar dos Presuntos)", desc: "A 4 min de tu hotel en Av. Liberdade 182: salón espectacular con esqueleto de dinosaurio gigante, alta cocina y DJ abajo hasta medianoche.", url: "https://www.google.com/maps/search/?api=1&query=JNcQUOI+Avenida+Lisboa" }
+        ]
       },
       {
-        id: "d1s3",
-        time: "22:45",
-        title: "Wonderland Lisboa (Parque Eduardo VII)",
-        routeTime: "8 min a pie",
+        id: "d1_2",
+        cat: "night",
+        time: "23:00 – 00:00",
+        title: "🎄 Wonderland Lisboa de Noche (Parque Eduardo VII)",
+        route: "8 min a pie subiendo la rotonda",
         cost: "Gratis (entrada libre)",
         isFree: true,
-        type: "christmas",
-        desc: "El mercadillo navideño más famoso de Lisboa está justo encima de vuestro hotel y los viernes cierra a medianoche. Noria iluminada, puestos de artesanía, vino caliente y vistas nocturnas hacia el río.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Rua+de+Santa+Marta+20+Lisboa&destination=Parque+Eduardo+VII+Lisboa&travelmode=walking",
+        desc: "Los viernes de diciembre cierra a las 00:00. Paseo entre luces, noria iluminada con vistas a toda la avenida y puestos de vino caliente.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Wonderland+Lisboa+Parque+Eduardo+VII&travelmode=walking",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Wonderland+Lisboa+Parque+Eduardo+VII"
-      }
-    ],
-    food: [
-      {
-        name: "O Cartaxinho",
-        zone: "Santa Marta / Av. Liberdade (6 min del hotel)",
-        price: "12–18 €",
-        desc: "Tasca tradicional con paredes de azulejos y raciones enormes de carne a la brasa y bacalao. Abierto viernes hasta las 23:00.",
-        url: "https://www.google.com/maps/search/?api=1&query=O+Cartaxinho+Lisboa"
       },
       {
-        name: "A Provinciana",
-        zone: "Restauradores / Baixa Alta",
-        price: "10–15 €",
-        desc: "Casa de comidas diminuta y barata donde cenan locales. Bitoques y filetes de pescada espectaculares (hasta 22:30).",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+A+Provinciana+Lisboa"
-      },
-      {
-        name: "Bar Pavilhão Chinês (Copas)",
-        zone: "Príncipe Real (12 min a pie)",
-        price: "Cóctel/Cerveza 5–10 €",
-        desc: "Antigua tienda de ultramarinos convertida en un bar-museo surrealista lleno de miles de piezas de coleccionismo. Abre hasta la 01:30.",
-        url: "https://www.google.com/maps/search/?api=1&query=Pavilhao+Chines+Lisboa"
+        id: "d1_3",
+        cat: "night",
+        time: "00:00 – 01:30",
+        title: "🍸 Primera Copa: Pavilhão Chinês o Bar Snob",
+        route: "10 min a pie",
+        cost: "Copa 8–12 €",
+        isFree: false,
+        desc: "Pavilhão Chinês (R. Dom Pedro V 89, hasta 01:30) es un bar-museo alucinante lleno de juguetes antiguos. Bar Snob (R. de O Século 178, hasta 02:00) es un club secreto de madera donde tocas el timbre al entrar.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Parque+Eduardo+VII+Lisboa&destination=Pavilhao+Chines+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Snob+Lisboa"
       }
     ]
   },
@@ -462,117 +381,107 @@ const itineraryData = [
     id: "d2",
     day: "Día 2",
     date: "Sáb 5 Dic",
-    title: "Rastro, Alfama, Sitios Raros de Baixa y Luces",
-    subtitle: "Miradores gratuitos · Joyas ocultas · Fado local",
-    stops: [
+    title: "Rastro, Alfama, Siesta Opcional y Bairro Alto",
+    subtitle: "Inicio 11:00 · Comida 14:15 · Luces y Fado hasta las 02:00",
+    items: [
       {
-        id: "d2s1",
-        time: "09:15",
-        title: "Miradouro da Senhora do Monte (Graça)",
-        routeTime: "25 min Metro/Bus",
-        cost: "1,72 € transporte · Mirador Gratis",
+        id: "d2_bfast",
+        cat: "meal",
+        time: "11:00 – 11:45",
+        title: "☕ DESAYUNO SIN MADRUGAR (Zona Hotel / Restauradores)",
+        route: "2–6 min a pie",
+        cost: "Desayuno / Brunch",
+        desc: "Arrancad el sábado con calma al lado del hotel:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato", price: "3,50–5 € / pers.", name: "Pastelaria Marquês / Fábrica da Nata", desc: "Galão (café con leche en vaso alto), tosta mista en pan portugués y pastel de nata recién horneado.", url: "https://www.google.com/maps/search/?api=1&query=Fabrica+da+Nata+Restauradores+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "9–14 € / pers.", name: "Simpli Coffee o Copenhagen Coffee Lab", desc: "En Rua Braamcamp (a 4 min del hotel): café de especialidad, huevos revueltos y bollos de cardamomo.", url: "https://www.google.com/maps/search/?api=1&query=Simpli+Coffee+Braamcamp+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Histórica", price: "14–20 € / pers.", name: "Confeitaria Nacional (Praça da Figueira)", desc: "Fundada en 1829, techos dorados y espejos; el mejor sitio para probar el Bolo Rei navideño.", url: "https://www.google.com/maps/search/?api=1&query=Confeitaria+Nacional+Lisboa" }
+        ]
+      },
+      {
+        id: "d2_1",
+        cat: "visit",
+        time: "11:45 – 14:15",
+        title: "Senhora do Monte, Feira da Ladra y Alfama Cuesta Abajo",
+        route: "12 min Uber arriba + paseo cuesta abajo",
+        cost: "Gratis (~5 € Uber total)",
         isFree: true,
-        type: "normal",
-        desc: "Empezad arriba del todo para hacer todo el día cuesta abajo. Es el mirador gratuito más alto y panorámico de Lisboa, con el Castillo de San Jorge y el estuario del Tajo a vuestros pies.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Miradouro+da+Senhora+do+Monte+Lisboa&travelmode=transit",
+        desc: "Subid en Uber al Miradouro da Senhora do Monte (ahorráis todas las cuestas). Bajad a pie a la Feira da Ladra (rastro de sábados en pleno ambiente), ved gratis el Oso Panda gigante de basura reciclada de Bordalo II (patio Pousada Alfama), miradores de Portas do Sol / Santa Luzia y la Catedral (Sé).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+da+Senhora+do+Monte+Lisboa&destination=Se+de+Lisboa&waypoints=Feira+da+Ladra+Lisboa|Miradouro+de+Santa+Luzia+Lisboa&travelmode=walking",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Miradouro+da+Senhora+do+Monte+Lisboa"
       },
       {
-        id: "d2s2",
-        time: "10:15",
-        title: "Feira da Ladra (Campo de Santa Clara)",
-        routeTime: "10 min a pie cuesta abajo",
-        cost: "Gratis",
-        isFree: true,
-        type: "secret",
-        desc: "El mercado de pulgas histórico de Lisboa (solo abre martes y sábados). Azulejos antiguos rescatados, vinilos de fado, antigüedades y ambiente castizo detrás del Panteón Nacional.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+da+Senhora+do+Monte+Lisboa&destination=Feira+da+Ladra+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Feira+da+Ladra+Lisboa"
+        id: "d2_lunch",
+        cat: "meal",
+        time: "14:15 – 16:00",
+        title: "🍽️ COMIDA (Zona Mouraria / Alfama / Sé)",
+        route: "8 min a pie",
+        cost: "Cocinas hasta 15:30",
+        desc: "A pocos pasos de la Catedral y Mouraria:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Tasca", price: "14–18 € / pers. (o 3,50 € bifana)", name: "Zé dos Cornos (o Bifanas do Afonso)", desc: "En Beco dos Surradores 5: costillas a la brasa y bacalao brutales. Si preferís algo rápido de pie: Bifanas do Afonso.", url: "https://www.google.com/maps/search/?api=1&query=Ze+dos+Cornos+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "20–26 € / pers.", name: "O Velho Eurico (o Taberna Sal Grosso)", desc: "La tasca tradicional renovada favorita de los jóvenes portugueses en Largo São Cristóvão 3 (reservar antes).", url: "https://www.google.com/maps/search/?api=1&query=O+Velho+Eurico+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "45–60 € / pers.", name: "Prado (junto a la Sé)", desc: "Antigua fábrica de conservas luminosa llena de plantas; alta cocina portuguesa de temporada y vinos naturales.", url: "https://www.google.com/maps/search/?api=1&query=Prado+Restaurante+Lisboa" }
+        ]
       },
       {
-        id: "d2s3",
-        time: "11:30",
-        title: "Alfama, Panda de Bordalo II y Catedral (Sé)",
-        routeTime: "25 min callejeando",
-        cost: "Gratis",
-        isFree: true,
-        type: "secret",
-        desc: "Bajad por São Vicente hacia Portas do Sol y Santa Luzia. Asomaos al patio de la Pousada Alfama (visible gratis desde fuera) para ver el Panda gigante hecho con basura reciclada por Bordalo II. Terminad en la Sé (entrada principal gratis).",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Feira+da+Ladra+Lisboa&destination=Se+de+Lisboa&waypoints=Miradouro+das+Portas+do+Sol+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Miradouro+de+Santa+Luzia+Lisboa"
+        id: "d2_siesta",
+        cat: "visit",
+        isSiestaBlock: true,
+        time: "16:00 – 18:30",
+        title: "🔀 Tarde del Sábado: ¿Siesta o Sitios Curiosos?",
+        withSiesta: {
+          route: "8 min Metro al hotel + 8 min vuelta",
+          cost: "1,72 € Metro · Visitas Gratis",
+          desc: "😴 CON SIESTA: Coged el Metro Azul en Restauradores/Rossio hasta Marquês de Pombal (8 min) y dormid hasta las 18:00. A las 18:10 bajad en metro (8 min) o paseando por Av. Liberdade iluminada y asomaos gratis al patio neoárabe de Casa do Alentejo (abre hasta 23:00) y a la iglesia quemada de São Domingos (abre hasta 19:00).",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Rossio+Lisboa&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=transit",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Casa+do+Alentejo+Lisboa"
+        },
+        withoutSiesta: {
+          route: "Tramos de 4 min a pie en Rossio",
+          cost: "Gratis (Museo muñecas 2 € opc.)",
+          desc: "🚶 SIN SIESTA: Quedaos por Praça da Figueira y Rossio viendo el Hospital de Bonecas (museo cierra a las 17:00, 2 €), las paredes carbonizadas de la Igreja de São Domingos (gratis) y tomando un café en el palacio oculto de Casa do Alentejo + chupito de licor en A Ginjinha (1,80 €) mientras encienden las luces a las 17:30.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Hospital+de+Bonecas+Lisboa&destination=Casa+do+Alentejo+Lisboa&waypoints=Igreja+de+Sao+Domingos+Lisboa&travelmode=walking",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Igreja+de+Sao+Domingos+Lisboa"
+        }
       },
       {
-        id: "d2s4",
-        time: "15:15",
-        title: "Trío Secreto: São Domingos + Casa do Alentejo + Hospital de Bonecas",
-        routeTime: "4 min a pie entre cada uno",
-        cost: "Gratis (Museo Muñecas 2 € opc.)",
-        isFree: true,
-        type: "secret",
-        desc: "1) Igreja de São Domingos: quemada en 1959, conserva sus muros carbonizados intactos (gratis). 2) Casa do Alentejo: subid las escaleras sin miedo para ver su patio árabe secreto (gratis). 3) Hospital de Bonecas en Praça da Figueira 7 (museo hasta las 17:00).",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Igreja+de+Sao+Domingos+Lisboa&destination=Casa+do+Alentejo+Lisboa&waypoints=Hospital+de+Bonecas+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Igreja+de+Sao+Domingos+Lisboa"
-      },
-      {
-        id: "d2s5",
-        time: "17:15",
-        title: "Rossio Christmas Market + Luces de Baixa y Praça do Comércio",
-        routeTime: "15 min de paseo iluminado",
+        id: "d2_lights",
+        cat: "night",
+        time: "18:30 – 21:00",
+        title: "🎄 Mercadillo de Rossio, Luces de Baixa y Árbol de 30m",
+        route: "20 min de paseo iluminado",
         cost: "Gratis",
         isFree: true,
-        type: "christmas",
-        desc: "Probad una ginjinha en A Ginjinha (~1,80 €), recorred las casetas de madera del mercado navideño de Rossio y bajad a partir de las 17:30 bajo las luces de Rua Augusta hasta el árbol gigante de 30 metros en Praça do Comércio.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+Dom+Pedro+IV+Lisboa&destination=Praca+do+Comercio+Lisboa&travelmode=walking",
+        desc: "Ambos planes se unen en el Rossio Christmas Market. Bajad bajo los arcos iluminados de Rua Augusta hasta el árbol gigante de Praça do Comércio junto al río y subid viendo las luces navideñas de Rua Garrett (Chiado).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+Dom+Pedro+IV+Lisboa&destination=Rua+Garrett+Lisboa&waypoints=Praca+do+Comercio+Lisboa&travelmode=walking",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Praca+do+Comercio+Lisboa"
       },
       {
-        id: "d2s6",
-        time: "19:30",
-        title: "Chiado iluminado, Bairro Alto y Fado Vadio",
-        routeTime: "15 min subiendo por Rua Garrett",
-        cost: "Gratis (solo consumición)",
+        id: "d2_dinner",
+        cat: "meal",
+        time: "21:15 – 23:00",
+        title: "🍽️ CENA DE SÁBADO (Zona Chiado / Bairro Alto)",
+        route: "5 min a pie",
+        cost: "Cocinas hasta 23:00–00:00",
+        desc: "En pleno centro neurálgico nocturno:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Castizo", price: "12–18 € / pers.", name: "Tasca do Chico o Sinal Vermelho", desc: "Petiscos de chouriço assado al fuego y queso en Tasca do Chico, o cocina tradicional portuguesa en Sinal Vermelho (R. das Gáveas 89).", url: "https://www.google.com/maps/search/?api=1&query=Sinal+Vermelho+Restaurante+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "26–35 € / pers.", name: "Tapisco (o Taberna da Rua das Flores)", desc: "Tapisco (R. Dom Pedro V 81, cocina sábado hasta 00:00) mezcla petiscos portugueses y vermutería con ambientazo en barra y mesas.", url: "https://www.google.com/maps/search/?api=1&query=Tapisco+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "50–75 € / pers.", name: "Rocco o BAHR (Bairro Alto Hotel)", desc: "Rocco (R. Ivens 14, hasta 00:00) tiene uno de los interiores más espectaculares de Europa; BAHR ofrece alta cocina con terraza sobre el Tajo.", url: "https://www.google.com/maps/search/?api=1&query=Rocco+Lisboa" }
+        ]
+      },
+      {
+        id: "d2_night",
+        cat: "night",
+        time: "23:00 – 02:00",
+        title: "🎸 Fado Vadio Tardío y Azotea Oculta en un Parking (Park Bar)",
+        route: "5 min a pie · Vuelta hotel 6 min Uber (~5 €)",
+        cost: "Entrada gratis (solo consumición)",
         isFree: true,
-        type: "christmas",
-        desc: "Subid viendo los escaparates navideños de Rua Garrett hasta Bairro Alto para cenar de petiscos y escuchar fado amateur auténtico en Tasca do Chico sin pagar entradas turísticas.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+do+Comercio+Lisboa&destination=Tasca+do+Chico+Bairro+Alto+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Tasca+do+Chico+Bairro+Alto+Lisboa"
-      }
-    ],
-    food: [
-      {
-        name: "Zé dos Cornos",
-        zone: "Mouraria (Comida · ir a las 13:00)",
-        price: "14–18 €",
-        desc: "Tasca castiza y pequeña famosa por su entrecosto (costillas a la brasa) y bacalao asado.",
-        url: "https://www.google.com/maps/search/?api=1&query=Ze+dos+Cornos+Lisboa"
-      },
-      {
-        name: "Zé da Mouraria",
-        zone: "Mouraria (Comida · llevar efectivo)",
-        price: "18–22 €",
-        desc: "Institución lisboeta. Platos gigantescos de bacalao con garbanzos para compartir.",
-        url: "https://www.google.com/maps/search/?api=1&query=Ze+da+Mouraria+Rua+Joao+do+Outeiro+Lisboa"
-      },
-      {
-        name: "O Velho Eurico",
-        zone: "São Cristóvão / Mouraria",
-        price: "20–25 €",
-        desc: "La tasca tradicional de moda entre los jóvenes portugueses. Producto brutal y vino de jarra.",
-        url: "https://www.google.com/maps/search/?api=1&query=O+Velho+Eurico+Lisboa"
-      },
-      {
-        name: "O Trevo / Bifanas do Afonso",
-        zone: "Chiado / Baixa (Bocado rápido barato)",
-        price: "3–6 €",
-        desc: "Las mejores bifanas (bocadillos de cerdo en salsa) de pie en barra con cerveza Imperial.",
-        url: "https://www.google.com/maps/search/?api=1&query=O+Trevo+Praca+Luis+de+Camoes+Lisboa"
-      },
-      {
-        name: "Tasca do Chico & Bar A Capela",
-        zone: "Bairro Alto (Noche: Fado y copas)",
-        price: "Consumición 3–8 €",
-        desc: "En Tasca do Chico cantan fado vadio a oscuras entre fotos antiguas (llegad 19:15). A Capela para tomar copa con buen ambiente local.",
-        url: "https://www.google.com/maps/search/?api=1&query=A+Capela+Rua+da+Atalaia+Lisboa"
+        desc: "Pasadas las 23:00 son las mejores rondas de fado a oscuras en Tasca do Chico. Después, tomad algo en A Capela / Majong o subid en el ascensor del parking de coches de Calçada do Combro 58 hasta la 6ª planta: allí se esconde Park Bar, terraza nocturna con DJ hasta las 02:00.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Tasca+do+Chico+Bairro+Alto+Lisboa&destination=Park+Bar+Calcada+do+Combro+58+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Park+Bar+Lisboa"
       }
     ]
   },
@@ -580,98 +489,107 @@ const itineraryData = [
     id: "d3",
     day: "Día 3",
     date: "Dom 6 Dic",
-    title: "Belém, Mirador Abandonado Monsanto y LX Factory",
-    subtitle: "Clásicos junto al río + El rincón más brutal de Lisboa",
-    stops: [
+    title: "Belém, Siesta vs. Monsanto y Noche en LX / Santos",
+    subtitle: "Inicio 11:00 · Belém sin colas · LX Factory y coctelerías",
+    items: [
       {
-        id: "d3s1",
-        time: "09:00",
-        title: "Ruta rápida a Belém + Pastéis de Belém e Iglesia de los Jerónimos",
-        routeTime: "30 min (Metro + Tren Cais do Sodré)",
-        cost: "~2 € tren · Iglesia Gratis · Pastel 1,40 €",
+        id: "d3_bfast",
+        cat: "meal",
+        time: "11:00 – 12:00",
+        title: "☕ DESAYUNO YA EN BELÉM (Salida 11:00 del hotel)",
+        route: "15 min Uber (~7 € total) o 30 min Metro+Tren",
+        cost: "Desayuno junto al Tajo",
+        desc: "Id directos a Belém y desayunad allí mismo:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Mítico", price: "3,50–5 € / pers.", name: "Pastéis de Belém (Salones interiores)", desc: "No hagáis la cola de la calle: entrad a los salones enormes del fondo para sentaros a tomar los pasteles templados con café.", url: "https://www.google.com/maps/search/?api=1&query=Pasteis+de+Belem+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "10–15 € / pers.", name: "Miolo (Rua de Belém 44)", desc: "Cafetería artesana favorita de los vecinos de Belém con pan de masa madre, huevos y café top.", url: "https://www.google.com/maps/search/?api=1&query=Miolo+Belem+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Vistas", price: "16–24 € / pers.", name: "À Margem (Doca do Bom Sucesso)", desc: "Pabellón acristalado minimalista literalmente a ras del agua al lado de la Torre de Belém.", url: "https://www.google.com/maps/search/?api=1&query=A+Margem+Belem+Lisboa" }
+        ]
+      },
+      {
+        id: "d3_1",
+        cat: "visit",
+        time: "12:00 – 14:15",
+        title: "Iglesia de los Jerónimos, Torre de Belém y Terraza MAAT",
+        route: "20 min de paseo llano junto al río",
+        cost: "100 % Gratis",
         isFree: true,
-        type: "normal",
-        desc: "Entrad a los salones interiores de Pastéis de Belém (menos cola que fuera) y visitad gratis la Iglesia de Santa María de los Jerónimos con las tumbas de Vasco da Gama y Camões.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Pasteis+de+Belem+Lisboa&travelmode=transit",
+        desc: "Entrad gratis a la monumental Iglesia de Santa María de Belém (tumbas de Vasco da Gama y Camões). Caminad junto al agua por el Padrão dos Descobrimentos (Rosa de los Vientos), exterior de la Torre de Belém y subid gratis a la cubierta ondulada del museo MAAT.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mosteiro+dos+Jeronimos+Lisboa&destination=MAAT+Lisboa&waypoints=Padrao+dos+Descobrimentos+Lisboa|Torre+de+Belem+Lisboa&travelmode=walking",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Mosteiro+dos+Jeronimos+Lisboa"
       },
       {
-        id: "d3s2",
-        time: "11:15",
-        title: "Padrão dos Descobrimentos, Torre de Belém (exterior) y terraza MAAT",
-        routeTime: "20 min paseo junto al Tajo",
+        id: "d3_lunch",
+        cat: "meal",
+        time: "14:15 – 16:00",
+        title: "🍽️ COMIDA (Zona Belém / Río Tajo)",
+        route: "5–8 min a pie",
+        cost: "Servicio continuo o hasta 16:00",
+        desc: "Huyendo de los menús malos para turistas:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato", price: "8–16 € / pers.", name: "Pão Pão Queijo Queijo (u O Prado)", desc: "Pão Pão Queijo Queijo (R. Belém 126, horario continuo) hace pitas y bocadillos gigantes por ~8 €. O Prado (R. Pedrouços 60) da pescado a la brasa casero.", url: "https://www.google.com/maps/search/?api=1&query=Pao+Pao+Queijo+Queijo+Belem+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "20–28 € / pers.", name: "Restaurante Clube Naval de Lisboa", desc: "Comer sobre el agua viendo el Puente 25 de Abril en un club náutico portugués con precios honestos.", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Clube+Naval+de+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "45–65 € / pers.", name: "Vela Latina (o SUD Lisboa Terrazza)", desc: "Vela Latina es un icono chic lisboeta de arroces caldosos de marisco; SUD Lisboa tiene terraza de diseño junto al MAAT.", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Vela+Latina+Lisboa" }
+        ]
+      },
+      {
+        id: "d3_siesta",
+        cat: "visit",
+        isSiestaBlock: true,
+        time: "16:00 – 18:30",
+        title: "🔀 Tarde del Domingo: ¿Siesta o Mirador Abandonado?",
+        withSiesta: {
+          route: "15 min Uber al hotel + 12 min Uber a LX Factory",
+          cost: "~7 € Uber · Entrada LX Gratis",
+          desc: "😴 CON SIESTA: Uber desde Belém al Hotel Turim (15 min) para descansar hasta las 18:15. Luego bajad en 12 min (Uber ~6 € o bus 727/732) a LX Factory ya iluminado (librería Ler Devagar y tiendas abiertas hasta las 21:00).",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Belem+Lisboa&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=driving",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=LX+Factory+Lisboa"
+        },
+        withoutSiesta: {
+          route: "8 min Uber a Monsanto + 8 min a LX Factory",
+          cost: "Gratis (~5 € Uber)",
+          desc: "🚶 SIN SIESTA: Subid a las 16:00 en Uber (8 min) al Panorâmico de Monsanto, el restaurante circular abandonado de 1968 lleno de murales y vistas 360° de infarto (cierra a las 17:30 tras la puesta de sol de las 17:15). A las 17:30 bajáis en 8 min a LX Factory.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Belem+Lisboa&destination=Panoramico+de+Monsanto+Lisboa&travelmode=driving",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Panoramico+de+Monsanto+Lisboa"
+        }
+      },
+      {
+        id: "d3_lights",
+        cat: "night",
+        time: "18:30 – 21:00",
+        title: "🎄 LX Factory Iluminado, Ler Devagar y Green Street",
+        route: "10 min bus/tranvía hacia Santos",
         cost: "Gratis",
         isFree: true,
-        type: "normal",
-        desc: "Paseo ribereño viendo la Rosa de los Vientos gigante en el suelo, la Torre de Belém desde la orilla (su mejor ángulo) y subiendo gratis al tejado ondulado del museo MAAT.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mosteiro+dos+Jeronimos+Lisboa&destination=Torre+de+Belem+Lisboa&waypoints=Padrao+dos+Descobrimentos+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Torre+de+Belem+Lisboa"
-      },
-      {
-        id: "d3s3",
-        time: "15:00",
-        title: "Panorâmico de Monsanto (El 'Ovni' abandonado)",
-        routeTime: "10 min en Uber/Bolt desde Belém",
-        cost: "Entrada Gratis (~5 € Uber total)",
-        isFree: true,
-        type: "secret",
-        desc: "Antiguo restaurante circular de lujo de 1968 abandonado en lo alto del bosque de Monsanto y convertido en mirador público legal lleno de arte urbano con vistas 360° de infarto (abre hasta las 17:30).",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Belem+Lisboa&destination=Panoramico+de+Monsanto+Lisboa&travelmode=driving",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Panoramico+de+Monsanto+Lisboa"
-      },
-      {
-        id: "d3s4",
-        time: "16:30",
-        title: "LX Factory y Librería Ler Devagar (Alcântara)",
-        routeTime: "8 min bajando de Monsanto",
-        cost: "Gratis",
-        isFree: true,
-        type: "christmas",
-        desc: "Antiguo recinto industrial textil bajo el Puente 25 de Abril con murales, luces navideñas y la impresionante librería Ler Devagar entre máquinas de imprenta antiguas.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Panoramico+de+Monsanto+Lisboa&destination=LX+Factory+Lisboa&travelmode=driving",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=LX+Factory+Lisboa"
-      },
-      {
-        id: "d3s5",
-        time: "19:00",
-        title: "Green Street (Rua da Silva) y noche en Santos / Cais do Sodré",
-        routeTime: "12 min en Bus / Tranvía 15E",
-        cost: "1,72 € transporte",
-        isFree: true,
-        type: "secret",
-        desc: "La alternativa encantadora y llena de plantas colgantes a la masificada Pink Street, rodeada de tabernas locales y bares con personalidad.",
+        desc: "Recorred LX Factory de noche, entrad gratis a la librería Ler Devagar entre máquinas de imprenta, subid a la azotea de Rio Maravilha mirando al Cristo Rei iluminado y acercaos a Rua da Silva (Green Street) en Santos.",
         routeUrl: "https://www.google.com/maps/dir/?api=1&origin=LX+Factory+Lisboa&destination=Rua+da+Silva+Lisboa&travelmode=transit",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Rua+da+Silva+Green+Street+Lisboa"
-      }
-    ],
-    food: [
-      {
-        name: "Pão Pão Queijo Queijo",
-        zone: "Belém (a 2 min de los Jerónimos)",
-        price: "6–10 €",
-        desc: "Favorito de estudiantes y locales en Belém para comer pitas, falafel y bocadillos enormes sin precios inflados para turistas.",
-        url: "https://www.google.com/maps/search/?api=1&query=Pao+Pao+Queijo+Queijo+Belem+Lisboa"
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Ler+Devagar+LX+Factory+Lisboa"
       },
       {
-        name: "O Prado / Taberna dos Ferreiros",
-        zone: "Belém residencial / Pedrouços",
-        price: "12–16 €",
-        desc: "Tascas de barrio alejadas un par de calles del río con pescado fresco a la brasa y comida casera portuguesa.",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+O+Prado+Pedroucos+Lisboa"
+        id: "d3_dinner",
+        cat: "meal",
+        time: "21:15 – 23:00",
+        title: "🍽️ CENA DE DOMINGO (Zona Alcântara / Santos / Cais do Sodré)",
+        route: "5 min a pie",
+        cost: "Cocinas abiertas domingo noche",
+        desc: "Tres estilos en la zona más gastronómica del río:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Tasca", price: "14–19 € / pers.", name: "O Tachadas (junto a Green Street)", desc: "En Rua da Esperança 178 (abre domingo hasta 23:00): parrilla de carbón, picanha, espetadas y pescado a precios de barrio.", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+O+Tachadas+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "22–32 € / pers.", name: "1300 Taberna (LX) o Rosamar / Lupita", desc: "Ambiente industrial creativo en 1300 Taberna o marisco/platillos desenfadados llenos de lisboetas en Santos y Cais do Sodré.", url: "https://www.google.com/maps/search/?api=1&query=1300+Taberna+LX+Factory+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "45–65 € / pers.", name: "Sala de Corte (Cais do Sodré)", desc: "En Praça Dom Luís I 7 (cocina domingo hasta las 00:00): el mejor asador contemporáneo de carnes maduradas de Lisboa.", url: "https://www.google.com/maps/search/?api=1&query=Sala+de+Corte+Lisboa" }
+        ]
       },
       {
-        name: "50 Maravilhas",
-        zone: "Alcântara (6 min a pie de LX Factory)",
-        price: "14–19 €",
-        desc: "Casa de pasto portuguesa auténtica y muy querida por los locales de Alcântara.",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+50+Maravilhas+Alcantara+Lisboa"
-      },
-      {
-        name: "Pensão Amor (Bar nocturno)",
-        zone: "Cais do Sodré",
-        price: "Copa 6–10 € (Entrada libre dom)",
-        desc: "Antiguo burdel portuario reconvertido en bar bohemio con techos pintados y salas temáticas.",
-        url: "https://www.google.com/maps/search/?api=1&query=Pensao+Amor+Lisboa"
+        id: "d3_night",
+        cat: "night",
+        time: "23:00 – 01:30",
+        title: "🍸 Noche en Pensão Amor o Coctelería Secreta Foxtrot",
+        route: "5 min a pie · Vuelta hotel 8 min Uber",
+        cost: "Copa 8–12 € (entrada libre)",
+        isFree: false,
+        desc: "Pensão Amor (R. do Alecrim 19, hasta 03:00) es un antiguo burdel portuario con techos pintados y salas temáticas. Si preferís sofá y charla tranquila, tocad el timbre en Foxtrot (Tv. Santa Teresa 28, coctelería Art Déco de 1978, hasta 02:00).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+Dom+Luis+I+Lisboa&destination=Pensao+Amor+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Foxtrot+Lisboa"
       }
     ]
   },
@@ -679,86 +597,107 @@ const itineraryData = [
     id: "d4",
     day: "Día 4",
     date: "Lun 7 Dic",
-    title: "Príncipe Real, Ferry a Cacilhas y Mercado Local",
-    subtitle: "Cruzar el Tajo por 1,60 € · Muelle del Ginjal · Campo Pequeno",
-    stops: [
+    title: "Ferry a Cacilhas, Siesta Opcional y Víspera de Festivo",
+    subtitle: "Inicio 11:00 · Comida sobre el Tajo · Noche de víspera de fiesta",
+    items: [
       {
-        id: "d4s1",
-        time: "09:45",
-        title: "Cedro Gigante de Príncipe Real + Mirador São Pedro de Alcântara",
-        routeTime: "15 min a pie desde el hotel",
-        cost: "Gratis",
-        isFree: true,
-        type: "normal",
-        desc: "Pasead bajo el enorme árbol centenario del Jardim do Príncipe Real y asomaos al mirador ajardinado frente a la colina del Castillo.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Miradouro+de+Sao+Pedro+de+Alcantara+Lisboa&waypoints=Jardim+do+Principe+Real+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+do+Principe+Real+Lisboa"
+        id: "d4_bfast",
+        cat: "meal",
+        time: "11:00 – 11:45",
+        title: "☕ DESAYUNO EN PRÍNCIPE REAL",
+        route: "12 min paseando desde el hotel",
+        cost: "Junto al Cedro Gigante centenario",
+        desc: "Empezad la mañana en el barrio más bonito de Lisboa:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Aire libre", price: "3,50–6 € / pers.", name: "Quiosque do Príncipe Real + Bettina Corallo", desc: "Tosta y café en el quiosco junto al árbol paraguas gigante, más un vasito de chocolate puro artesano en Bettina Corallo.", url: "https://www.google.com/maps/search/?api=1&query=Jardim+do+Principe+Real+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "10–15 € / pers.", name: "Hello, Kristof o Cotidiano", desc: "Brunch cuidado, tostadas y café de especialidad entre locales.", url: "https://www.google.com/maps/search/?api=1&query=Cotidiano+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Palacio", price: "15–22 € / pers.", name: "Embaixada (Gin Lovers Príncipe Real)", desc: "Desayunar o tomar el aperitivo dentro del patio interior de un palacete neomorisco del siglo XIX.", url: "https://www.google.com/maps/search/?api=1&query=Embaixada+Principe+Real+Lisboa" }
+        ]
       },
       {
-        id: "d4s2",
-        time: "11:00",
-        title: "Pasarela gratuita de Santa Justa y Largo do Carmo",
-        routeTime: "8 min a pie",
-        cost: "Gratis",
-        isFree: true,
-        type: "secret",
-        desc: "Entrad desde Largo do Carmo (detrás de las ruinas góticas) directamente a la pasarela superior del Elevador de Santa Justa sin hacer cola ni pagar billete.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+de+Sao+Pedro+de+Alcantara+Lisboa&destination=Largo+do+Carmo+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Largo+do+Carmo+Lisboa"
-      },
-      {
-        id: "d4s3",
-        time: "12:00",
-        title: "Ferry Cais do Sodré → Cacilhas + Paseo Cais do Ginjal",
-        routeTime: "10 min de ferry por el Tajo",
-        cost: "1,60 € (Zapping)",
+        id: "d4_1",
+        cat: "visit",
+        time: "11:45 – 14:15",
+        title: "Pasarela Secreta Santa Justa + Ferry a Cacilhas y Ginjal",
+        route: "Paseo + 10 min de Ferry por el Tajo",
+        cost: "1,60 € Ferry (Zapping) · Resto Gratis",
         isFree: false,
-        type: "secret",
-        desc: "El mejor 'crucero' de Lisboa cuesta 1,60 €. Al llegar a Cacilhas, caminad por el muelle abandonado del Ginjal bordeando el agua con toda Lisboa y el Puente 25 de Abril enfrente.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cais+do+Sodre+Lisboa&destination=Cais+do+Ginjal+Almada&travelmode=transit",
+        desc: "Asomaos al mirador de São Pedro de Alcântara, entrad gratis a la pasarela superior de Santa Justa desde Largo do Carmo (sin cola), bajad a Cais do Sodré y cruzad el río en el ferry naranja (1,60 €). Al bajar en Cacilhas, pasead por el fotogénico muelle abandonado del Cais do Ginjal mirando a Lisboa.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+de+Sao+Pedro+de+Alcantara+Lisboa&destination=Cais+do+Ginjal+Almada&waypoints=Largo+do+Carmo+Lisboa|Cais+do+Sodre+Lisboa&travelmode=transit",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Cais+do+Ginjal+Cacilhas"
       },
       {
-        id: "d4s4",
-        time: "17:00",
-        title: "Mercado de Natal do Campo Pequeno",
-        routeTime: "Ferry + Metro Línea Amarilla (25 min)",
-        cost: "2 € (incluye 2 € en vales descuento)",
+        id: "d4_lunch",
+        cat: "meal",
+        time: "14:15 – 16:00",
+        title: "🍽️ COMIDA SOBRE EL AGUA EN CACILHAS",
+        route: "En el mismo muelle o calle peatonal",
+        cost: "Cocinas con horario continuo",
+        desc: "Con toda Lisboa desplegada enfrente:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Marinero", price: "14–19 € / pers.", name: "Cervejaria Farol o Cabrinha", desc: "En la calle peatonal Rua Cândido dos Reis de Cacilhas: chocos fritos, sardinas/pescado a la brasa y marisco barato.", url: "https://www.google.com/maps/search/?api=1&query=Rua+Candido+dos+Reis+Cacilhas" },
+          { level: "mid", badge: "💶💶 Local Guay / Icónico", price: "24–32 € / pers.", name: "Ponto Final (Cais do Ginjal 72)", desc: "Mesas amarillas literalmente al filo del río sin barandilla (servicio continuo lunes de 12:30 a 23:00). Brutal arroz de tamboril (rape).", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Ponto+Final+Cacilhas" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "35–48 € / pers.", name: "Atira-te ao Rio (Cais do Ginjal 69)", desc: "Justo al lado de Ponto Final, más cómodo para reservar, cataplana de marisco y excelente carta de vinos frente al puente.", url: "https://www.google.com/maps/search/?api=1&query=Atira+te+ao+Rio+Cacilhas" }
+        ]
+      },
+      {
+        id: "d4_siesta",
+        cat: "visit",
+        isSiestaBlock: true,
+        time: "16:00 – 18:45",
+        title: "🔀 Tarde del Lunes: ¿Siesta o Vistas desde el Cristo Rei?",
+        withSiesta: {
+          route: "Ferry + Metro/Uber al hotel (25 min) · Luego 5 min a Campo Pequeno",
+          cost: "1,60 € Ferry + 1,72 € Metro",
+          desc: "😴 CON SIESTA: Ferry de vuelta a Cais do Sodré y subida al Hotel Turim (25 min total). Siesta hasta las 18:30 y Metro Línea Amarilla en Marquês de Pombal: en solo 5 minutos (3 paradas) salís en el Mercado de Natal do Campo Pequeno.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cacilhas&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=transit",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Campo+Pequeno+Lisboa"
+        },
+        withoutSiesta: {
+          route: "10 min Bolt/Bus 3001 al Cristo Rei + vuelta a Campo Pequeno",
+          cost: "Explanada Gratis (~4 € Bolt)",
+          desc: "🚶 SIN SIESTA: Subid en 10 min desde Cacilhas a la explanada gratuita a los pies del Cristo Rei para ver el atardecer de las 17:15 a 100 metros sobre el Puente 25 de Abril (estilo San Francisco). Luego ferry + metro directo a Campo Pequeno.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cacilhas&destination=Santuario+Nacional+de+Cristo+Rei+Almada&travelmode=driving",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Cristo+Rei+Almada"
+        }
+      },
+      {
+        id: "d4_lights",
+        cat: "night",
+        time: "18:45 – 20:45",
+        title: "🎄 Mercado de Natal do Campo Pequeno",
+        route: "Directo en Línea Amarilla",
+        cost: "2 € (incluye 2 € en vales de compra)",
         isFree: false,
-        type: "christmas",
-        desc: "Mercado navideño cubierto dentro de la espectacular plaza neoárabe de Campo Pequeno (abierto del 5 al 8 de dic hasta las 21:00). Artesanía y gastronomía 100 % portuguesa.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cais+do+Sodre+Lisboa&destination=Campo+Pequeno+Lisboa&travelmode=transit",
+        desc: "Dentro de la espectacular plaza neoárabe cubierta (abre hasta las 21:00). Es el mercado navideño donde compran los lisboetas: quesos de oveja cremosos, dulces conventuales, vinos y diseño portugués.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Campo+Pequeno+Lisboa&travelmode=transit",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Campo+Pequeno+Lisboa"
-      }
-    ],
-    food: [
-      {
-        name: "Ponto Final",
-        zone: "Cais do Ginjal, Cacilhas (Abre lunes 12:00)",
-        price: "20–28 €",
-        desc: "Mesas pegadas al río Tajo sin barandilla con vistas épicas. Id a las 12:30 sin reserva para coger sitio.",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Ponto+Final+Cacilhas"
       },
       {
-        name: "Cervejaria Farol / Cabrinha",
-        zone: "Rua Cândido dos Reis, Cacilhas",
-        price: "14–20 €",
-        desc: "Marisquerías y tascas locales en la calle peatonal de Cacilhas con pescado a la parrilla a precios portugueses.",
-        url: "https://www.google.com/maps/search/?api=1&query=Rua+Candido+dos+Reis+Cacilhas"
+        id: "d4_dinner",
+        cat: "meal",
+        time: "21:15 – 23:15",
+        title: "🍽️ CENA DE VÍSPERA DE FESTIVO (Zona Alvalade / Almirante Reis)",
+        route: "10 min a pie o metro",
+        cost: "Ambiente 100 % portugués hasta medianoche",
+        desc: "El martes 8 es fiesta nacional, así que esta noche hay ambientazo local:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Clásico", price: "14–20 € / pers.", name: "Cervejaria Roma (o A Valenciana)", desc: "En Av. de Roma 21A (hasta 23:30): cervecería lisboeta auténtica de gambas, almejas y pregos en pan con cero guiris.", url: "https://www.google.com/maps/search/?api=1&query=Cervejaria+Roma+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "22–30 € / pers.", name: "Café Império (Av. Almirante Reis 205A)", desc: "Salón histórico de 1955 detenido en el tiempo, abierto hasta las 00:00, célebre por su Bife à Império.", url: "https://www.google.com/maps/search/?api=1&query=Cafe+Imperio+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Homenaje / Fancy", price: "45–65 € / pers.", name: "Cervejaria Ramiro (o Pinóquio)", desc: "Abierta hasta las 00:30: mariscada portuguesa brutal terminada como mandan los cánones locales con un prego de solomillo de postre.", url: "https://www.google.com/maps/search/?api=1&query=Cervejaria+Ramiro+Lisboa" }
+        ]
       },
       {
-        name: "Cervejaria Roma",
-        zone: "Alvalade (10 min a pie de Campo Pequeno)",
-        price: "15–20 €",
-        desc: "Cervecería lisboeta clásica con cero turistas. Gambas, almejas, pescado y prego no pão.",
-        url: "https://www.google.com/maps/search/?api=1&query=Cervejaria+Roma+Av+de+Roma+Lisboa"
-      },
-      {
-        name: "Café Império / Cervejaria Ramiro",
-        zone: "Almirante Reis (Víspera de festivo)",
-        price: "20–35 €",
-        desc: "Café Império conserva su decoración años 50 intacta con su famoso Bife; Ramiro es el templo lisboeta del marisco.",
-        url: "https://www.google.com/maps/search/?api=1&query=Cafe+Imperio+Lisboa"
+        id: "d4_night",
+        cat: "night",
+        time: "23:15 – 01:30",
+        title: "🍹 Speakeasy Red Frog (a 8 min del hotel) o Casa Independente",
+        route: "8 min a pie del hotel",
+        cost: "Cóctel 10–14 € / Cerveza 3–5 €",
+        isFree: false,
+        desc: "Red Frog (Praça da Alegria 66, a un paso de vuestro hotel, hasta 01:00/02:00) está entre los mejores bares del mundo tras el timbre de una rana roja. Para algo más alternativo y fiestero en víspera de festivo: el palacete de Casa Independente en Intendente (hasta 02:00).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+da+Alegria+66+Lisboa&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Red+Frog+Speakeasy+Lisboa"
       }
     ]
   },
@@ -766,91 +705,81 @@ const itineraryData = [
     id: "d5",
     day: "Día 5",
     date: "Mar 8 Dic",
-    title: "Selva Oculta, Jardines, Belén Barroco y Despedida",
-    subtitle: "Festivo en Portugal · Maletas en hotel · Vuelo 20:45",
-    stops: [
+    title: "Desayuno Imperial, Selva Oculta y Regreso sin Estrés",
+    subtitle: "Festivo · Inicio 11:00 · Maletas en hotel · Vuelo 20:45",
+    items: [
       {
-        id: "d5s1",
-        time: "09:45",
-        title: "Estufa Fria (Parque Eduardo VII)",
-        routeTime: "10 min a pie desde el hotel",
-        cost: "3,50 € (Parque exterior Gratis)",
+        id: "d5_bfast",
+        cat: "meal",
+        time: "11:00 – 11:50",
+        title: "☕ CHECK-OUT (Consigna) Y DESAYUNO DE DESPEDIDA",
+        route: "5–10 min del hotel",
+        cost: "Abiertos en festivo",
+        desc: "Dejad las maletas guardadas gratis en recepción del hotel a las 11:00:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato en Palacio", price: "4–7 € / pers.", name: "Pastelaria Versailles (Av. da República 15A)", desc: "Salón histórico de 1922 con lámparas de araña y espejos pero con precios de pastelería normal portuguesa.", url: "https://www.google.com/maps/search/?api=1&query=Pastelaria+Versailles+Av+da+Republica+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Guay", price: "11–16 € / pers.", name: "Choupana Caffe o Fauna & Flora", desc: "Cruasanes gigantes rellenos al peso, yogures y brunch muy popular entre lisboetas.", url: "https://www.google.com/maps/search/?api=1&query=Choupana+Caffe+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Lujo", price: "22–35 € / pers.", name: "Ritz Four Seasons Lounge (junto a Estufa Fria)", desc: "Café y pastelería de alta escuela en terraza sobre el Parque Eduardo VII justo al lado de vuestra primera visita.", url: "https://www.google.com/maps/search/?api=1&query=Four+Seasons+Hotel+Ritz+Lisbon" }
+        ]
+      },
+      {
+        id: "d5_1",
+        cat: "visit",
+        time: "11:50 – 14:10",
+        title: "Estufa Fria + Jardines Modernistas Gulbenkian",
+        route: "12 min a pie entre ambos",
+        cost: "3,50 € Estufa · Jardines Gratis",
         isFree: false,
-        type: "secret",
-        desc: "Dejad las maletas en consigna del hotel. Subid a este enorme invernadero selvático escondido en una antigua cantera con grutas, lagos y helechos gigantes (abre a las 10:00).",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Estufa+Fria+Lisboa&travelmode=walking",
+        desc: "Entrad a la Estufa Fria, un gigantesco invernadero selvático escondido en una cantera con grutas y cascadas. Caminad luego 12 min hasta los jardines acuáticos brutalistas de la Fundación Gulbenkian (100 % gratis).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Estufa+Fria+Lisboa&destination=Jardim+Fundacao+Calouste+Gulbenkian+Lisboa&travelmode=walking",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Estufa+Fria+Lisboa"
       },
       {
-        id: "d5s2",
-        time: "11:15",
-        title: "Jardines de la Fundación Calouste Gulbenkian",
-        routeTime: "12 min a pie",
-        cost: "Gratis",
-        isFree: true,
-        type: "normal",
-        desc: "Un laberinto paisajístico modernista con estanques, tortugas y senderos sobre el agua en pleno corazón local de Lisboa.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Estufa+Fria+Lisboa&destination=Jardim+Fundacao+Calouste+Gulbenkian+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+Fundacao+Calouste+Gulbenkian+Lisboa"
+        id: "d5_lunch",
+        cat: "meal",
+        time: "14:15 – 15:50",
+        title: "🍽️ COMIDA DE FESTIVO (Abiertos 8 de diciembre)",
+        route: "4 min a pie o 10 min Uber",
+        cost: "Verificados abiertos en festivo",
+        desc: "Sitios que abren seguro este martes festivo:",
+        tiers: [
+          { level: "cheap", badge: "💶 Barato / Ambiente local", price: "12–18 € / pers.", name: "Mercado de Campo de Ourique", desc: "El hermano pequeño y 100 % portugués del Time Out Market, donde van las familias del barrio en festivo.", url: "https://www.google.com/maps/search/?api=1&query=Mercado+de+Campo+de+Ourique+Lisboa" },
+          { level: "mid", badge: "💶💶 Local Clásico", price: "26–36 € / pers.", name: "Laurentina – O Rei do Bacalhau (junto a Gulbenkian)", desc: "A solo 4 min a pie de Gulbenkian (servicio continuo 12:00 a 23:00 incluso festivos): templo del bacalao desde 1976.", url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Laurentina+Lisboa" },
+          { level: "fancy", badge: "💶💶💶 Especial / Fancy", price: "45–60 € / pers.", name: "XXL by Olivier (Estrela)", desc: "Junto a la Basílica da Estrela: bistró chic famoso entre lisboetas por su entrecôte café de Paris y soufflés.", url: "https://www.google.com/maps/search/?api=1&query=XXL+by+Olivier+Lisboa" }
+        ]
       },
       {
-        id: "d5s3",
-        time: "14:45",
-        title: "Belén del s. XVIII en Basílica da Estrela + Jardim da Estrela",
-        routeTime: "8 min a pie desde Campo de Ourique",
-        cost: "Gratis (Basílica y Jardín)",
-        isFree: true,
-        type: "christmas",
-        desc: "Visita muy navideña y local: la monumental Basílica da Estrela con su famoso Belén histórico de corcho y terracota con cientos de figuras, frente al quiosco de hierro del Jardim da Estrela.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mercado+de+Campo+de+Ourique+Lisboa&destination=Basilica+da+Estrela+Lisboa&travelmode=walking",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Basilica+da+Estrela+Lisboa"
+        id: "d5_siesta",
+        cat: "visit",
+        isSiestaBlock: true,
+        time: "15:50 – 17:45",
+        title: "🔀 Última Tarde antes del Avión: ¿Relax o Belén Barroco?",
+        withSiesta: {
+          route: "10 min hacia Av. da Liberdade",
+          cost: "Gratis",
+          desc: "😴 MODO RELAX / DESCANSO: Volved sin prisa a la Avenida da Liberdade para descansar en los sofás del hotel o tomar algo tranquilo en un quiosco arbolado de la avenida viendo encenderse las luces por última vez a las 17:30.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Fundacao+Calouste+Gulbenkian+Lisboa&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=transit",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Avenida+da+Liberdade+Lisboa"
+        },
+        withoutSiesta: {
+          route: "8 min a Estrela + vuelta al hotel",
+          cost: "Gratis (Pastel 1,30 €)",
+          desc: "🚶 SIN DESCANSO: Acercaos a la Basílica da Estrela para ver gratis su famoso Belén del s. XVIII de corcho y terracota con cientos de figuras, pasead por el Jardim da Estrela y despedíos con un pastel caliente en Manteigaria.",
+          routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mercado+de+Campo+de+Ourique+Lisboa&destination=Basilica+da+Estrela+Lisboa&travelmode=walking",
+          placeUrl: "https://www.google.com/maps/search/?api=1&query=Basilica+da+Estrela+Lisboa"
+        }
       },
       {
-        id: "d5s4",
-        time: "16:30",
-        title: "Pastel de Nata caliente en Manteigaria y últimas luces",
-        routeTime: "15 min hacia Chiado",
-        cost: "1,30 € pastel",
+        id: "d5_airport",
+        cat: "visit",
+        time: "17:45 – 20:45",
+        title: "✈️ Recoger Maletas en Hotel Turim → Aeropuerto y Cena Pre-Vuelo",
+        route: "35 min Metro / 18 min Uber (~12 €)",
+        cost: "1,72 € Metro · Prego en terminal ~14 €",
         isFree: false,
-        type: "christmas",
-        desc: "Despedíos probando el pastel de nata recién horneado cuando suena la campana en Manteigaria mientras se encienden las luces a las 17:30.",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Basilica+da+Estrela+Lisboa&destination=Manteigaria+Rua+do+Loreto+Lisboa&travelmode=transit",
-        placeUrl: "https://www.google.com/maps/search/?api=1&query=Manteigaria+Rua+do+Loreto+2+Lisboa"
-      },
-      {
-        id: "d5s5",
-        time: "17:45",
-        title: "Recoger maletas en Hotel Turim → Aeropuerto (Vuelo 20:45)",
-        routeTime: "35 min en Metro",
-        cost: "1,72 € (Zapping)",
-        isFree: false,
-        type: "normal",
-        desc: "Recoged equipaje a las 17:45. Metro Marquês de Pombal (Azul) → São Sebastião → Aeroporto (Roja). Llegada al aeropuerto a las 18:20 con margen perfecto.",
+        desc: "Recoged equipaje a las 17:45 para llegar a la terminal a las 18:15–18:20. Para cenar rico antes de embarcar a las 20:45, dentro de la zona de puertas de la T1 tenéis Portugália Balcão (un Prego/Bife con salsa especial y cerveza) y cajas de pastéis de nata para llevar.",
         routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Humberto+Delgado+Airport+Lisbon&travelmode=transit",
         placeUrl: "https://www.google.com/maps/search/?api=1&query=Humberto+Delgado+Airport+Lisbon"
-      }
-    ],
-    food: [
-      {
-        name: "Mercado de Campo de Ourique",
-        zone: "Campo de Ourique (Abierto en festivo)",
-        price: "12–20 €",
-        desc: "Mercado gastronómico de barrio frecuentado por lisboetas, sin el agobio turístico de Cais do Sodré.",
-        url: "https://www.google.com/maps/search/?api=1&query=Mercado+de+Campo+de+Ourique+Lisboa"
-      },
-      {
-        name: "Restaurante Bonjardim",
-        zone: "Restauradores (junto a Av. Liberdade · Abierto festivo)",
-        price: "12–16 €",
-        desc: "El templo clásico del Frango Assado (pollo al carbón con salsa piri-piri y patatas caseras). Rápido, rico y barato.",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Bonjardim+Lisboa"
-      },
-      {
-        name: "O Magano",
-        zone: "Campo de Ourique",
-        price: "22–30 €",
-        desc: "Taberna alentejana tradicional muy apreciada por familias locales para comidas especiales.",
-        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+O+Magano+Lisboa"
       }
     ]
   }
@@ -858,12 +787,19 @@ const itineraryData = [
 
 let currentDayIdx = 0;
 let currentFilter = "all";
-let completedStops = JSON.parse(localStorage.getItem("lisboa2026_done") || "{}");
+let completed = JSON.parse(localStorage.getItem("lisboa2026_v2_done") || "{}");
+let siestaPrefs = JSON.parse(localStorage.getItem("lisboa2026_v2_siesta") || "{}");
 
-function toggleStop(stopId) {
-  completedStops[stopId] = !completedStops[stopId];
-  localStorage.setItem("lisboa2026_done", JSON.stringify(completedStops));
+function toggleDone(id) {
+  completed[id] = !completed[id];
+  localStorage.setItem("lisboa2026_v2_done", JSON.stringify(completed));
   renderAll();
+}
+
+function setSiestaMode(blockId, mode) {
+  siestaPrefs[blockId] = mode;
+  localStorage.setItem("lisboa2026_v2_siesta", JSON.stringify(siestaPrefs));
+  renderStops();
 }
 
 function selectDay(idx) {
@@ -871,17 +807,16 @@ function selectDay(idx) {
   renderAll();
 }
 
-function setFilter(filter, btnEl) {
-  currentFilter = filter;
+function setFilter(f, btn) {
+  currentFilter = f;
   document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-  btnEl.classList.add("active");
+  btn.classList.add("active");
   renderStops();
 }
 
 function renderTabs() {
-  const tabsEl = document.getElementById("dayTabs");
-  tabsEl.innerHTML = itineraryData.map((d, idx) => `
-    <button class="day-tab ${idx === currentDayIdx ? "active" : ""}" onclick="selectDay(${idx})">
+  document.getElementById("dayTabs").innerHTML = daysData.map((d, i) => `
+    <button class="day-tab ${i === currentDayIdx ? "active" : ""}" onclick="selectDay(${i})">
       <span class="d-num">${d.day}</span>
       <span class="d-date">${d.date}</span>
     </button>
@@ -889,86 +824,127 @@ function renderTabs() {
 }
 
 function renderSummary() {
-  const day = itineraryData[currentDayIdx];
-  const doneCount = day.stops.filter(s => completedStops[s.id]).length;
+  const day = daysData[currentDayIdx];
+  const doneCount = day.items.filter(it => completed[it.id]).length;
   document.getElementById("daySummary").innerHTML = `
     <div class="summary-title">
       <h2>${day.date}: ${day.title}</h2>
       <p>${day.subtitle}</p>
     </div>
-    <div class="progress-pill">✓ ${doneCount} / ${day.stops.length} completados</div>
+    <div class="progress-pill">✓ ${doneCount} / ${day.items.length} hechos</div>
   `;
 }
 
 function renderStops() {
-  const day = itineraryData[currentDayIdx];
-  const filtered = day.stops.filter(s => {
-    if (currentFilter === "free") return s.isFree;
-    if (currentFilter === "secret") return s.type === "secret";
-    if (currentFilter === "christmas") return s.type === "christmas";
-    return true;
+  const day = daysData[currentDayIdx];
+  const filtered = day.items.filter(it => {
+    if (currentFilter === "all") return true;
+    return it.cat === currentFilter;
   });
 
   if (filtered.length === 0) {
-    document.getElementById("stopsList").innerHTML = `<div class="stop-card"><p class="stop-desc">No hay paradas con este filtro en este día. Pulsa "Todo el día" para ver la ruta completa.</p></div>`;
+    document.getElementById("stopsList").innerHTML = `<div class="stop-card"><p class="stop-desc">No hay bloques de este tipo en este día. Pulsa "Todo el día".</p></div>`;
     return;
   }
 
-  document.getElementById("stopsList").innerHTML = filtered.map(s => {
-    const isDone = !!completedStops[s.id];
-    const cardTypeClass = s.type === "christmas" ? "christmas" : (s.type === "secret" ? "secret" : "");
+  document.getElementById("stopsList").innerHTML = filtered.map(it => {
+    const isDone = !!completed[it.id];
+
+    // Tarjeta especial de Siesta vs Sin Siesta
+    if (it.isSiestaBlock) {
+      const mode = siestaPrefs[it.id] || "siesta";
+      const activePlan = mode === "siesta" ? it.withSiesta : it.withoutSiesta;
+      return `
+        <div class="stop-card siesta ${isDone ? "done" : ""}">
+          <div class="stop-header">
+            <div>
+              <span class="time-badge">🕒 ${it.time}</span>
+              <div class="stop-title">${it.title}</div>
+            </div>
+            <button class="check-btn" onclick="toggleDone('${it.id}')">${isDone ? "✓" : ""}</button>
+          </div>
+          <div class="siesta-toggle">
+            <button class="siesta-opt ${mode === "siesta" ? "active" : ""}" onclick="setSiestaMode('${it.id}', 'siesta')">😴 Con Siesta</button>
+            <button class="siesta-opt ${mode === "nosiesta" ? "active" : ""}" onclick="setSiestaMode('${it.id}', 'nosiesta')">🚶 Sin Siesta</button>
+          </div>
+          <div class="tags-row">
+            <span class="tag tag-route">🚇/🚕 ${activePlan.route}</span>
+            <span class="tag tag-cost">💶 ${activePlan.cost}</span>
+          </div>
+          <p class="stop-desc">${activePlan.desc}</p>
+          <div class="btn-row">
+            <a class="map-link" href="${activePlan.routeUrl}" target="_blank" rel="noopener">🧭 Ruta en Maps</a>
+            <a class="map-link secondary" href="${activePlan.placeUrl}" target="_blank" rel="noopener">📍 Ver destino</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tarjeta de Desayuno / Comida / Cena con 3 niveles
+    if (it.cat === "meal") {
+      return `
+        <div class="stop-card meal ${isDone ? "done" : ""}">
+          <div class="stop-header">
+            <div>
+              <span class="time-badge">🕒 ${it.time}</span>
+              <div class="stop-title">${it.title}</div>
+            </div>
+            <button class="check-btn" onclick="toggleDone('${it.id}')">${isDone ? "✓" : ""}</button>
+          </div>
+          <div class="tags-row">
+            <span class="tag tag-route">📍 ${it.route}</span>
+            <span class="tag tag-cost">⏰ ${it.cost}</span>
+          </div>
+          <p class="stop-desc">${it.desc}</p>
+          <div class="tiers-list">
+            ${it.tiers.map(t => {
+              const bClass = t.level === "cheap" ? "tb-cheap" : (t.level === "mid" ? "tb-mid" : "tb-fancy");
+              return `
+                <div class="tier-item">
+                  <div class="tier-head">
+                    <span class="tier-badge ${bClass}">${t.badge}</span>
+                    <span class="tier-price">${t.price}</span>
+                  </div>
+                  <div class="tier-name">${t.name}</div>
+                  <div class="tier-desc">${t.desc}</div>
+                  <a class="map-link secondary" href="${t.url}" target="_blank" rel="noopener">🍴 Ver en Google Maps</a>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // Tarjeta normal de visita o plan nocturno
+    const extraClass = it.cat === "night" ? "night" : "";
     return `
-      <div class="stop-card ${cardTypeClass} ${isDone ? "done" : ""}">
+      <div class="stop-card ${extraClass} ${isDone ? "done" : ""}">
         <div class="stop-header">
           <div>
-            <span class="time-badge">🕒 ${s.time}</span>
-            <div class="stop-title">${s.title}</div>
+            <span class="time-badge">🕒 ${it.time}</span>
+            <div class="stop-title">${it.title}</div>
           </div>
-          <button class="check-btn" onclick="toggleStop('${s.id}')" title="Marcar como visitado">
-            ${isDone ? "✓" : ""}
-          </button>
+          <button class="check-btn" onclick="toggleDone('${it.id}')">${isDone ? "✓" : ""}</button>
         </div>
         <div class="tags-row">
-          <span class="tag tag-route">🚶/🚇 ${s.routeTime}</span>
-          <span class="tag ${s.isFree ? "tag-free" : "tag-cost"}">💶 ${s.cost}</span>
-          ${s.type === "christmas" ? `<span class="tag tag-xmas">🎄 Plan Navideño</span>` : ""}
-          ${s.type === "secret" ? `<span class="tag tag-secret">✨ Sitio Curioso</span>` : ""}
+          <span class="tag tag-route">🚶/🚇 ${it.route}</span>
+          <span class="tag ${it.isFree ? "tag-free" : "tag-cost"}">💶 ${it.cost}</span>
         </div>
-        <p class="stop-desc">${s.desc}</p>
+        <p class="stop-desc">${it.desc}</p>
         <div class="btn-row">
-          <a class="map-link" href="${s.routeUrl}" target="_blank" rel="noopener">🧭 Cómo llegar (Ruta Maps)</a>
-          <a class="map-link secondary" href="${s.placeUrl}" target="_blank" rel="noopener">📍 Ver ubicación</a>
+          <a class="map-link" href="${it.routeUrl}" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+          <a class="map-link secondary" href="${it.placeUrl}" target="_blank" rel="noopener">📍 Ubicación</a>
         </div>
       </div>
     `;
   }).join("");
 }
 
-function renderFood() {
-  const day = itineraryData[currentDayIdx];
-  document.getElementById("foodList").innerHTML = `
-    <div class="food-section">
-      <h3>🍷 Tascas y Bares Locales Recomendados (${day.date})</h3>
-      ${day.food.map(f => `
-        <div class="food-card">
-          <div class="food-top">
-            <span class="food-name">${f.name}</span>
-            <span class="food-price">${f.price}</span>
-          </div>
-          <div class="food-zone">📍 ${f.zone}</div>
-          <p class="food-desc">${f.desc}</p>
-          <a class="map-link secondary" href="${f.url}" target="_blank" rel="noopener">🍴 Abrir en Google Maps</a>
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-
 function renderAll() {
   renderTabs();
   renderSummary();
   renderStops();
-  renderFood();
 }
 
 renderAll();
