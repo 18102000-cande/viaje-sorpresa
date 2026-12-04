@@ -1,559 +1,977 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lisboa: Itinerario Interactivo (4-8 Dic)</title>
-  
-  <!-- React & Babel -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            azulejo: { 50: '#f0f5fa', 100: '#e1ecf4', 500: '#1d70b8', 600: '#155ca2', 900: '#0d3b66' },
-            terra: { 50: '#fdf8f6', 100: '#fbe8e1', 500: '#e07a5f', 600: '#c7664d', 900: '#8c3d2b' },
-            pastel: { green: '#e6f4ea', orange: '#fff0e0', pink: '#fce4ec', default: '#ffffff' }
-          }
-        }
-      }
-    }
-  </script>
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Lisboa Navidad 2026 · Hotel Turim Av. Liberdade</title>
   <style>
-    body { background-color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .card-enter { animation: fadeIn 0.3s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --primary: #0f4c5c;      /* Azul azulejo portugués */
+      --accent: #c83e2b;       /* Rojo navideño / tejado lisboeta */
+      --yellow: #e3a018;       /* Amarillo Tranvía 28 */
+      --green: #2a7f62;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #e4e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #173742 100%);
+      color: white;
+      padding: 22px 16px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .hotel-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Pestañas de días */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+
+    .day-tab {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .day-tab .d-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      display: block;
+    }
+
+    .day-tab .d-date {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(15, 76, 92, 0.25);
+    }
+
+    .day-tab.active .d-num,
+    .day-tab.active .d-date {
+      color: #fff;
+    }
+
+    /* Resumen y progreso */
+    .summary-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-title h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .summary-title p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-pill {
+      background: #eef6f4;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Filtros rápidos */
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #111;
+    }
+
+    /* Tarjetas de parada */
+    .stop-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      transition: opacity 0.2s ease;
+    }
+
+    .stop-card.done {
+      opacity: 0.62;
+      border-left-color: var(--green);
+      background: #fafafa;
+    }
+
+    .stop-card.christmas { border-left-color: var(--accent); }
+    .stop-card.secret { border-left-color: var(--yellow); }
+
+    .stop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .time-badge {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .tag-free { background: #e6f4ea; color: #1e7e34; }
+    .tag-cost { background: #fff3cd; color: #856404; }
+    .tag-route { background: #e8f0fe; color: #1a56db; }
+    .tag-xmas { background: #fde8e8; color: #c81e1e; }
+    .tag-secret { background: #fef3c7; color: #92400e; }
+
+    .stop-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: white;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: white;
+    }
+
+    .stop-card.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .stop-desc {
+      font-size: 0.88rem;
+      color: #3e4c59;
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+    }
+
+    .map-link.secondary {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Sección de Tascas y Bares del día */
+    .food-section {
+      background: #fffdf9;
+      border: 1px solid #f3e3c3;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .food-section h3 {
+      font-size: 1rem;
+      color: #8c4a08;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .food-card {
+      padding: 12px 0;
+      border-bottom: 1px dashed #e6d5b8;
+    }
+    .food-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .food-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .food-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .food-price {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .food-zone {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .food-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    /* Tips prácticos */
+    .tips-banner {
+      margin-top: 18px;
+      background: #eef4f7;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: #243b53;
+    }
+    .tips-banner strong { color: var(--primary); }
   </style>
 </head>
 <body>
-  <div id="root"></div>
 
-  <script type="text/babel">
-    const { useState, useEffect, useMemo } = React;
+<header>
+  <h1>🎄 Lisboa Auténtica & Navidad 2026</h1>
+  <p>4 – 8 Diciembre 2026 · Rutas, Precios y Tascas Locales</p>
+  <a class="hotel-bar" href="https://www.google.com/maps/search/?api=1&query=TURIM+Av.+Liberdade+Hotel+Lisboa" target="_blank" rel="noopener">
+    🏨 Base: Hotel Turim Av. Liberdade 247 (Ver en Maps)
+  </a>
+</header>
 
-    // --- RAW DATA EXTRACTION (100% Fidelity) ---
-    
-    const initialItinerary = [
-      { id: '1-1', day: 'VIERNES 4 DICIEMBRE', hora: '20:05', actividad: 'Aterrizaje T1', zona: 'Aeropuerto', transporte: '-', detalle: 'Recoger maletas y comprar tarjeta Viva Viagem', coste: '0,50€ tarjeta', comida: '-', type: 'default' },
-      { id: '1-2', day: 'VIERNES 4 DICIEMBRE', hora: '20:30', actividad: 'Metro al hotel', zona: 'Aeropuerto → Marquês de Pombal', transporte: 'Metro Línea Roja: Aeropuerto → São Sebastião (18 min) · Cambio a Línea Azul: São Sebastião → Marquês de Pombal (2 min) · 5 min a pie hasta el hotel. Total ~25 min puerta a puerta', detalle: 'Llegada al hotel', coste: '1,65-1,80€/persona (o pase 24h, ver hoja Notas)', comida: '-', type: 'default' },
-      { id: '1-3', day: 'VIERNES 4 DICIEMBRE', hora: '21:15', actividad: 'Check-in Turim Marquês', zona: 'Marquês de Pombal', transporte: '5 min a pie desde la estación', detalle: 'Dejar maletas y refrescarse', coste: '-', comida: '-', type: 'default' },
-      { id: '1-4', day: 'VIERNES 4 DICIEMBRE', hora: '21:45', actividad: 'Cena de bienvenida', zona: 'Rato / Príncipe Real', transporte: '10-15 min a pie desde el hotel', detalle: 'Petiscos en una tasca de la zona', coste: '15-25€/persona', comida: 'O Faz Frio – tasca portuguesa, bacalhau del día – 15-23€ | Tascardoso – bitoque gigante, sin reservas – ~15€ | A Cevicheria – ceviche peruano-portugués – ~25€ (esperas largas, sin reservas)', type: 'default' },
-      
-      { id: '2-1', day: 'SÁBADO 5 DICIEMBRE', hora: '11:00', actividad: 'Despertar y desayuno', zona: 'Marquês de Pombal (hotel)', transporte: 'A pie, 2-5 min desde el hotel', detalle: 'Cafetería cerca del hotel', coste: '4-8€/persona', comida: 'Padaria Portuguesa – café+nata+tostada – 4-5€ | Zenith Caffè – brunch americano – 8-10€', type: 'default' },
-      { id: '2-2', day: 'SÁBADO 5 DICIEMBRE', hora: '12:00', actividad: 'Baixa', zona: 'Rossio / Rua Augusta', transporte: 'Metro Azul: Marquês de Pombal → Restauradores (6 min) + 5 min a pie. Alternativa: bajar Av. da Liberdade a pie (20-25 min, cuesta abajo, muy agradable)', detalle: 'Rossio, Praça da Figueira, mercado navideño', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '2-3', day: 'SÁBADO 5 DICIEMBRE', hora: '12:45', actividad: 'Elevador de Santa Justa', zona: 'Baixa', transporte: '5 min a pie desde Rossio', detalle: 'Vista gratis desde abajo, subida opcional', coste: 'Opcional ~3,50€ ida-vuelta', comida: '-', type: 'optional' },
-      { id: '2-4', day: 'SÁBADO 5 DICIEMBRE', hora: '13:15', actividad: 'Praça do Comércio', zona: 'Baixa', transporte: '5 min a pie', detalle: 'Plaza junto al río, la más bonita de Lisboa', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '2-5', day: 'SÁBADO 5 DICIEMBRE', hora: '14:00', actividad: 'Comida', zona: 'Alfama / Baixa', transporte: '10-15 min a pie subiendo hacia Alfama', detalle: 'Tasca típica', coste: '10-15€/persona', comida: 'O Velho Eurico – bacalhau/chanfana, sin reservas, ir antes de las 13:00 – 10-12€ | A Merendinha do Arco – petiscos tradicionales – 10-15€ | Taberna Tosca – tasca de barrio en Baixa – 10-15€', type: 'default' },
-      { id: '2-6', day: 'SÁBADO 5 DICIEMBRE', hora: '15:30', actividad: 'Sé de Lisboa + paseo por Alfama', zona: 'Alfama', transporte: 'Ya en la zona, todo a pie', detalle: 'Catedral (exterior gratis) y callejeo por el barrio más antiguo', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '2-7', day: 'SÁBADO 5 DICIEMBRE', hora: '16:15', actividad: 'Miradouro Portas do Sol / Santa Luzia', zona: 'Alfama', transporte: '10 min a pie cuesta arriba desde la Sé', detalle: 'Vistas gratis sobre los tejados', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '2-8', day: 'SÁBADO 5 DICIEMBRE', hora: '16:45', actividad: 'Castelo de São Jorge', zona: 'Alfama / Castelo', transporte: '5-10 min a pie cuesta arriba desde el miradouro', detalle: 'Opcional', coste: 'Opcional ~15€', comida: '-', type: 'optional' },
-      { id: '2-9', day: 'SÁBADO 5 DICIEMBRE', hora: '17:45', actividad: 'Descanso opcional', zona: 'Vuelta al hotel', transporte: 'Metro Verde: Baixa-Chiado (15 min a pie bajando desde el castillo) → cambio Azul → Marquês de Pombal (10 min) = ~25-30 min. O taxi/Uber directo (~8-10€, 15 min)', detalle: 'Siesta antes de la noche', coste: '-', comida: '-', type: 'optional' },
-      { id: '2-10', day: 'SÁBADO 5 DICIEMBRE', hora: '19:30', actividad: 'Bairro Alto', zona: 'Bairro Alto', transporte: 'Desde el hotel: 20 min a pie cuesta abajo, o Metro Azul → Restauradores (6 min) + 10 min a pie', detalle: 'Paseo y chupito de ginjinha', coste: '1€ el chupito', comida: 'A Ginjinha do Rossio – chupito de ginjinha, de camino – 1€', type: 'default' },
-      { id: '2-11', day: 'SÁBADO 5 DICIEMBRE', hora: '21:00', actividad: 'Cena', zona: 'Bairro Alto', transporte: 'Ya en la zona', detalle: 'Petiscos, fado opcional en alguna taberna', coste: '12-25€/persona', comida: 'Tasca do Chico – petiscos + fado espontáneo – 12-15€ | Tasca dos Canários – tasca de barrio – 12-15€ | Sinal Vermelho – petiscos más elaborados, conviene reservar – 20-25€', type: 'default' },
-      { id: '2-12', day: 'SÁBADO 5 DICIEMBRE', hora: '23:00', actividad: 'Copa nocturna opcional', zona: 'Bairro Alto', transporte: 'Ya en la zona', detalle: 'Bairro Alto sigue animado toda la noche', coste: 'Opcional', comida: '-', type: 'optional' },
-      { id: '2-13', day: 'SÁBADO 5 DICIEMBRE', hora: '00:30', actividad: 'Vuelta al hotel', zona: 'Bairro Alto → Marquês de Pombal', transporte: 'Taxi/Uber recomendado de noche (~8-10€, 10 min) — cuesta arriba y algo largo a pie a esas horas', detalle: '-', coste: '-', comida: '-', type: 'default' },
+<div class="container">
+  <div class="day-tabs" id="dayTabs"></div>
 
-      { id: '3-1', day: 'DOMINGO 6 DICIEMBRE', hora: '11:30', actividad: 'Desayuno', zona: 'Marquês de Pombal (hotel)', transporte: 'A pie, cerca del hotel', detalle: 'Antes de salir hacia Belém', coste: '4-5€/persona', comida: 'Padaria Portuguesa – 4-5€', type: 'default' },
-      { id: '3-2', day: 'DOMINGO 6 DICIEMBRE', hora: '12:00', actividad: 'Hacia Belém', zona: 'Marquês de Pombal → Belém', transporte: 'Metro Azul: Marquês de Pombal → Baixa-Chiado (8 min directo) → cambio Verde → Cais do Sodré (3 min) = 15 min. Luego Tram histórico 15E: Cais do Sodré → Belém, parada "Mosteiro Jerónimos" (~25 min)', detalle: 'Total puerta a puerta ~45 min', coste: '1,65€ metro + 1,65€ tram/persona (o incluido en pase 24h)', comida: '-', type: 'default' },
-      { id: '3-3', day: 'DOMINGO 6 DICIEMBRE', hora: '12:45', actividad: 'Pastéis de Belém', zona: 'Belém', transporte: '2 min a pie desde la parada del tram', detalle: 'El pastel de nata original', coste: '~1,20€/unidad', comida: 'Antiga Confeitaria de Belém – 2 pastéis + café – ~5€ (llegar antes de las 12:00 para evitar cola larga)', type: 'default' },
-      { id: '3-4', day: 'DOMINGO 6 DICIEMBRE', hora: '13:15', actividad: 'Mosteiro dos Jerónimos', zona: 'Belém', transporte: '3 min a pie', detalle: 'Exterior gratis, interior opcional', coste: 'Gratis / Opcional ~10€', comida: '-', type: 'optional' },
-      { id: '3-5', day: 'DOMINGO 6 DICIEMBRE', hora: '14:00', actividad: 'Comida', zona: 'LX Factory (Alcântara)', transporte: 'Tram 15E Belém → Alcântara/LX Factory (parada Calvário, ~10 min) o 20 min a pie junto al río', detalle: 'Foodtrucks y restaurantes variados', coste: '10-20€/persona', comida: 'Mex Factory – tacos y burritos mexicanos – 10-12€ | Cantina LX – portuguesa con terraza – 15-20€ | Sushi Factory – sushi all-you-can-eat – 16,90€ (comida)', type: 'default' },
-      { id: '3-6', day: 'DOMINGO 6 DICIEMBRE', hora: '15:30', actividad: 'Torre de Belém + Padrão dos Descobrimentos', zona: 'Belém', transporte: '15-20 min a pie de vuelta hacia el río desde LX Factory, o tram 15E una parada', detalle: 'Exteriores gratis, subidas opcionales', coste: 'Gratis / Opcional ~6-8€', comida: '-', type: 'optional' },
-      { id: '3-7', day: 'DOMINGO 6 DICIEMBRE', hora: '17:00', actividad: 'LX Factory', zona: 'LX Factory', transporte: 'Ya en la zona', detalle: 'Tiendas y arte urbano', coste: 'Gratis (visitar)', comida: '-', type: 'free' },
-      { id: '3-8', day: 'DOMINGO 6 DICIEMBRE', hora: '18:00', actividad: 'Descanso opcional', zona: 'Vuelta al hotel', transporte: 'Tram 15E Alcântara → Cais do Sodré (10 min) + Metro Verde/Azul → Marquês de Pombal (10 min) = ~20-25 min', detalle: 'Siesta', coste: '-', comida: '-', type: 'optional' },
-      { id: '3-9', day: 'DOMINGO 6 DICIEMBRE', hora: '19:30', actividad: 'Time Out Market', zona: 'Cais do Sodré', transporte: 'Metro Azul → Baixa-Chiado → cambio Verde → Cais do Sodré (~15 min desde el hotel)', detalle: 'Mercado gastronómico', coste: '-', comida: '-', type: 'default' },
-      { id: '3-10', day: 'DOMINGO 6 DICIEMBRE', hora: '21:00', actividad: 'Cena', zona: 'Cais do Sodré', transporte: 'Ya en el mercado', detalle: 'Elige entre muchos puestos económicos', coste: '10-15€/persona', comida: 'Time Out Market – decenas de puestos de todo tipo – 10-15€/persona', type: 'default' },
+  <div class="summary-box" id="daySummary"></div>
 
-      { id: '4-1', day: 'LUNES 7 DICIEMBRE', hora: '11:30', actividad: 'Desayuno', zona: 'Chiado', transporte: 'Metro Azul: Marquês de Pombal → Baixa-Chiado (8 min)', detalle: 'Desayunar ya en Chiado', coste: '4-12€/persona', comida: 'Dear Breakfast – brunch – 8-12€ | Manteigaria – café + pastéis de nata – 4€', type: 'default' },
-      { id: '4-2', day: 'LUNES 7 DICIEMBRE', hora: '12:00', actividad: 'Chiado', zona: 'Chiado', transporte: 'Ya en la zona', detalle: 'Calles comerciales, Convento do Carmo opcional', coste: 'Gratis / Opcional ~5€', comida: '-', type: 'optional' },
-      { id: '4-3', day: 'LUNES 7 DICIEMBRE', hora: '13:00', actividad: 'Príncipe Real', zona: 'Príncipe Real', transporte: '10-15 min a pie cuesta arriba desde Chiado', detalle: 'Jardín y tiendas vintage', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '4-4', day: 'LUNES 7 DICIEMBRE', hora: '14:00', actividad: 'Comida', zona: 'Príncipe Real / Estrela', transporte: 'Ya cerca, la zona se recorre a pie', detalle: 'Tasca de la zona', coste: '15-25€/persona', comida: 'Tascardoso – bitoque gigante – ~15€ | O Faz Frio – bacalhau del día – 15-23€ | A Cevicheria – ceviche – ~25€', type: 'default' },
-      { id: '4-5', day: 'LUNES 7 DICIEMBRE', hora: '15:30', actividad: 'Basílica da Estrela + jardín', zona: 'Estrela', transporte: '15 min a pie desde Príncipe Real, o Tram 28E', detalle: 'Entrada gratis, jardín precioso al lado', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '4-6', day: 'LUNES 7 DICIEMBRE', hora: '16:15', actividad: 'Ferry a Cacilhas', zona: 'Cais do Sodré', transporte: 'Desde Estrela: Taxi/Uber recomendado hasta Cais do Sodré (~10 min, 6-8€). Alternativa: Metro Amarela Rato (15 min a pie) → cambio Baixa-Chiado a Verde → Cais do Sodré', detalle: 'Cruce del Tajo, vistas del skyline de Lisboa', coste: '1,30-1,70€/trayecto (ferry)', comida: '-', type: 'default' },
-      { id: '4-7', day: 'LUNES 7 DICIEMBRE', hora: '17:15', actividad: 'Miradouro da Graça / Senhora do Monte', zona: 'Graça', transporte: 'Ferry de vuelta a Cais do Sodré (10 min) + Tram 28E hasta Graça (~20 min), o taxi (~10€, 15 min)', detalle: 'Atardecer (en diciembre cae ~17:20-17:30h, único horario fijo del día)', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '4-8', day: 'LUNES 7 DICIEMBRE', hora: '18:15', actividad: 'Descanso opcional', zona: 'Graça', transporte: 'Ya en la zona', detalle: 'Antes de la cena especial', coste: '-', comida: '-', type: 'optional' },
-      { id: '4-9', day: 'LUNES 7 DICIEMBRE', hora: '21:00', actividad: 'CENA ESPECIAL', zona: 'Costa do Castelo / Alfama alta', transporte: '10 min a pie desde el miradouro', detalle: 'La noche especial del viaje', coste: '30-45€/persona', comida: 'Chapitô à Mesa – vistas al Tajo y al castillo, ambiente bohemio – 30-40€ | Zunzum Gastrobar – terraza con vistas al río – 35-45€ | Taberna Tuga – cocina portuguesa moderna, ambiente íntimo – 30-35€ | Eleven (Amoreiras) – 1 estrella Michelin, capricho grande – 90-120€', type: 'special' },
-      { id: '4-10', day: 'LUNES 7 DICIEMBRE', hora: '23:00', actividad: 'Vuelta al hotel', zona: 'Alfama → Marquês de Pombal', transporte: 'Taxi/Uber recomendado de noche (~10€, 15 min) — zona empinada y mal conectada a esas horas', detalle: '-', coste: '-', comida: '-', type: 'default' },
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">Todo el día</button>
+    <button class="filter-btn" onclick="setFilter('free', this)">Solo Gratis</button>
+    <button class="filter-btn" onclick="setFilter('secret', this)">Sitios Curiosos</button>
+    <button class="filter-btn" onclick="setFilter('christmas', this)">Navidad y Luces</button>
+  </div>
 
-      { id: '5-1', day: 'MARTES 8 DICIEMBRE', hora: '11:00', actividad: 'Desayuno tranquilo', zona: 'Marquês de Pombal (hotel)', transporte: 'A pie, cerca del hotel', detalle: 'Última pastelaria antes de hacer el equipaje', coste: '4-6€/persona', comida: 'Padaria Portuguesa – 4-5€', type: 'default' },
-      { id: '5-2', day: 'MARTES 8 DICIEMBRE', hora: '12:00', actividad: 'Check-out', zona: 'Hotel', transporte: '-', detalle: 'Dejar maletas en consigna del hotel si es posible', coste: '-', comida: '-', type: 'default' },
-      { id: '5-3', day: 'MARTES 8 DICIEMBRE', hora: '12:15', actividad: 'Parque Eduardo VII', zona: 'Marquês de Pombal', transporte: '5 min a pie desde el hotel', detalle: 'Vistas panorámicas, gratis', coste: 'Gratis', comida: '-', type: 'free' },
-      { id: '5-4', day: 'MARTES 8 DICIEMBRE', hora: '13:00', actividad: 'Fundação Gulbenkian', zona: 'São Sebastião', transporte: '10 min a pie, o 1 parada Metro Azul (Marquês de Pombal → São Sebastião, 2 min) + 5 min a pie', detalle: 'Jardines gratis, museo opcional', coste: 'Gratis / Opcional ~14€', comida: '-', type: 'optional' },
-      { id: '5-5', day: 'MARTES 8 DICIEMBRE', hora: '14:00', actividad: 'Última comida', zona: 'Marquês de Pombal', transporte: '10 min a pie de vuelta hacia el hotel', detalle: 'Algo típico que aún no probasteis', coste: '10-15€/persona', comida: 'Volved a la tasca que más os gustó del viaje, o probad una nueva cerca del hotel', type: 'default' },
-      { id: '5-6', day: 'MARTES 8 DICIEMBRE', hora: '16:00', actividad: 'Recoger maletas', zona: 'Hotel', transporte: '-', detalle: 'Preparar la salida hacia el aeropuerto', coste: '-', comida: '-', type: 'default' },
-      { id: '5-7', day: 'MARTES 8 DICIEMBRE', hora: '17:30', actividad: 'Salida al aeropuerto', zona: 'Marquês de Pombal → Aeroporto', transporte: 'Metro Azul: Marquês de Pombal → São Sebastião (2 min) → cambio Línea Roja → Aeroporto (18 min). Total ~25-30 min con margen', detalle: '-', coste: '1,65-1,80€/persona', comida: '-', type: 'default' },
-      { id: '5-8', day: 'MARTES 8 DICIEMBRE', hora: '18:15', actividad: 'Llegada al aeropuerto', zona: 'Aeropuerto', transporte: '-', detalle: 'Margen de sobra para un aeropuerto que no conocéis', coste: '-', comida: '-', type: 'default' },
-      { id: '5-9', day: 'MARTES 8 DICIEMBRE', hora: '20:45', actividad: 'Vuelo de vuelta', zona: '-', transporte: '-', detalle: '-', coste: '-', comida: '-', type: 'default' }
-    ];
+  <div id="stopsList"></div>
+  <div id="foodList"></div>
 
-    const restaurantList = [
-      { zona: 'MARQUÊS DE POMBAL (zona del hotel)', momento: 'Desayuno', nombre: 'Padaria Portuguesa', tipo: 'Panadería / cadena', quePedir: 'Café + pastel de nata + tostada, rápido y fiable', precio: '4-5€/persona' },
-      { zona: 'MARQUÊS DE POMBAL (zona del hotel)', momento: 'Desayuno', nombre: 'Zenith Caffè', tipo: 'Café / brunch', quePedir: 'Brunch americano si os apetece algo más completo', precio: '8-10€/persona' },
-      { zona: 'MARQUÊS DE POMBAL (zona del hotel)', momento: 'Comida/Cena', nombre: 'Cualquier tasca de la zona', tipo: 'Tasca portuguesa', quePedir: 'Última comida: repetid la que más os gustó del viaje', precio: '10-15€/persona' },
-      { zona: 'RATO / PRÍNCIPE REAL', momento: 'Comida/Cena', nombre: 'O Faz Frio', tipo: 'Tasca portuguesa', quePedir: 'Bacalhau del día (distinto cada día de la semana), sin reservas, llegar pronto', precio: '15-23€/persona' },
-      { zona: 'RATO / PRÍNCIPE REAL', momento: 'Comida/Cena', nombre: 'Tascardoso', tipo: 'Tasca de barrio', quePedir: 'El famoso bitoque gigante, sin reservas, ir a la hora de apertura', precio: '~15€/persona' },
-      { zona: 'RATO / PRÍNCIPE REAL', momento: 'Comida/Cena', nombre: 'A Cevicheria', tipo: 'Peruano-portugués', quePedir: 'Ceviche (incl. versión con bacalhau), sin reservas, esperas de hasta 1h30', precio: '~25€/persona' },
-      { zona: 'BAIXA / ROSSIO', momento: 'Desayuno', nombre: 'Fábrica da Nata', tipo: 'Pastelería', quePedir: 'Café + 2 pastéis de nata recién hechos', precio: '4€/persona' },
-      { zona: 'BAIXA / ROSSIO', momento: 'Desayuno', nombre: 'Confeitaria Nacional', tipo: 'Pastelería histórica', quePedir: 'Desde 1829, ambiente clásico, buena repostería', precio: '5€/persona' },
-      { zona: 'BAIXA / ROSSIO', momento: 'Cualquier momento', nombre: 'A Ginjinha do Rossio', tipo: 'Licorería típica', quePedir: 'El chupito de ginjinha más famoso de Lisboa, parada de 2 min', precio: '1€/chupito' },
-      { zona: 'ALFAMA / MOURARIA', momento: 'Comida', nombre: 'O Velho Eurico', tipo: 'Casa de pasto tradicional', quePedir: 'Bacalhau, chanfana. Sin reservas, ir antes de las 13:00', precio: '10-12€/persona' },
-      { zona: 'ALFAMA / MOURARIA', momento: 'Comida', nombre: 'A Merendinha do Arco', tipo: 'Tasca tradicional', quePedir: 'Petiscos en ambiente sencillo y auténtico', precio: '10-15€/persona' },
-      { zona: 'ALFAMA / MOURARIA', momento: 'Comida', nombre: 'Taberna Tosca', tipo: 'Tasca de barrio', quePedir: 'Alternativa sencilla y económica en Baixa/Alfama', precio: '10-15€/persona' },
-      { zona: 'ALFAMA / MOURARIA', momento: 'Desayuno (alt.)', nombre: 'Pastelaria Alfama Doce', tipo: 'Pastelería de barrio', quePedir: 'Muy bien valorada, ambiente local', precio: '4€/persona' },
-      { zona: 'BAIRRO ALTO', momento: 'Cena', nombre: 'Tasca do Chico', tipo: 'Tasca + fado espontáneo', quePedir: 'Petiscos, ambiente único, fado improvisado por la noche', precio: '12-15€/persona' },
-      { zona: 'BAIRRO ALTO', momento: 'Cena', nombre: 'Tasca dos Canários', tipo: 'Tasca de barrio', quePedir: 'Petiscos tradicionales, buen ambiente local', precio: '12-15€/persona' },
-      { zona: 'BAIRRO ALTO', momento: 'Cena', nombre: 'Sinal Vermelho', tipo: 'Portuguesa elaborada', quePedir: 'Un escalón más elaborado, conviene reservar', precio: '20-25€/persona' },
-      { zona: 'BELÉM', momento: 'Desayuno/parada', nombre: 'Antiga Confeitaria de Belém', tipo: 'El pastel de nata ORIGINAL', quePedir: 'Llegar antes de las 12:00 o esperar cola larga', precio: '~5€/persona (2 pastéis + café)' },
-      { zona: 'BELÉM', momento: 'Comida (alt.)', nombre: 'Tasca do Gordo', tipo: 'Casa de comidas', quePedir: 'Menú del día casero, cerca del Mosteiro', precio: '10-12€/persona' },
-      { zona: 'LX FACTORY / ALCÂNTARA', momento: 'Comida', nombre: 'Mex Factory', tipo: 'Mexicano', quePedir: 'Tacos, burritos, nachos — raciones pequeñas para compartir', precio: '10-12€/persona' },
-      { zona: 'LX FACTORY / ALCÂNTARA', momento: 'Comida', nombre: 'Cantina LX', tipo: 'Portuguesa con terraza', quePedir: 'Pulpo y platos a la brasa, ambiente con estilo', precio: '15-20€/persona' },
-      { zona: 'LX FACTORY / ALCÂNTARA', momento: 'Comida', nombre: 'Sushi Factory', tipo: 'Japonés all-you-can-eat', quePedir: 'Sushi ilimitado, ideal si os gusta mucho el sushi', precio: '16,90€ comida / 20,90€ cena' },
-      { zona: 'CAIS DO SODRÉ', momento: 'Cena', nombre: 'Time Out Market', tipo: 'Mercado gastronómico', quePedir: 'Decenas de puestos de todo tipo, elige lo que os apetezca', precio: '10-15€/persona' },
-      { zona: 'CHIADO', momento: 'Desayuno', nombre: 'Dear Breakfast', tipo: 'Brunch', quePedir: 'Desayuno más elaborado, buen sitio para ir sin prisa', precio: '8-12€/persona' },
-      { zona: 'CHIADO', momento: 'Desayuno', nombre: 'Manteigaria', tipo: 'Pastelería', quePedir: 'Los pastéis de nata mejor valorados de la ciudad', precio: '4€/persona' },
-      { zona: 'CHIADO', momento: 'Comida/Cena (alt.)', nombre: 'Taberna da Rua das Flores', tipo: 'Petiscos contemporáneos', quePedir: 'Muy valorada, conviene reservar', precio: '15-20€/persona' },
-      { zona: 'COSTA DO CASTELO / ALFAMA ALTA', momento: 'Cena especial', nombre: 'Chapitô à Mesa', tipo: 'Portuguesa con vistas', quePedir: 'Vistas espectaculares al Tajo y a Lisboa, ambiente bohemio único', precio: '30-40€/persona' },
-      { zona: 'COSTA DO CASTELO / ALFAMA ALTA', momento: 'Cena especial', nombre: 'Zunzum Gastrobar', tipo: 'Terraza / creativa', quePedir: 'Vistas al río, platos creativos, especial sin ser carísimo', precio: '35-45€/persona' },
-      { zona: 'COSTA DO CASTELO / ALFAMA ALTA', momento: 'Cena especial', nombre: 'Taberna Tuga', tipo: 'Portuguesa moderna', quePedir: 'Ambiente íntimo y romántico', precio: '30-35€/persona' },
-      { zona: 'COSTA DO CASTELO / ALFAMA ALTA', momento: 'Cena especial (splurge)', nombre: 'Eleven', tipo: 'Alta cocina (1 estrella Michelin)', quePedir: 'Vistas panorámicas de la ciudad, para un capricho grande', precio: '90-120€/persona' },
-    ];
+  <div class="tips-banner">
+    <strong>💡 Chuleta rápida anti-guiris:</strong><br>
+    • <strong>Tarjeta Navegante (Zapping):</strong> 0,50 € la tarjeta + recarga de saldo. Metro/Bus/Tranvía = 1,72 € · Ferry Cacilhas = 1,60 €.<br>
+    • <strong>Luces de Navidad:</strong> Se encienden a las 17:30 y apagan a las 00:00 (viernes/sábado a la 01:00).<br>
+    • <strong>El "Couvert":</strong> Pan, queso o aceitunas que ponen en mesa se cobran aparte; si no los quieres, pide que los retiren al sentarte.
+  </div>
+</div>
 
-    const notasData = {
-      maquina: [
-        "En cualquier estación de metro, buscad las máquinas verdes de venta de billetes ('Máquinas de Venda').",
-        "Tocad la pantalla y elegid idioma (hay inglés y español disponibles).",
-        "Si es la primera vez, comprad primero la tarjeta reutilizable 'Viva Viagem' (0,50€, una por persona) — opción 'Comprar cartão'.",
-        "Elegid 'Carregar título' (recargar) → 'Navegante Ocasional' → '24 horas' (~6,60€/persona, viajes ilimitados en metro, bus, tram y elevadores/funiculares durante 24h).",
-        "Pagad con tarjeta bancaria o efectivo en la propia máquina.",
-        "Validad la tarjeta pasándola por el lector del torno al entrar. El contador de 24h empieza a correr desde esa primera validación, NO desde el momento de la compra — comprad con calma, validad solo cuando vayáis a empezar a usarlo de verdad.",
-        "Guardad la tarjeta todos los días: es reutilizable y se puede recargar tantas veces como queráis.",
-        "Cada persona necesita su propia tarjeta — no se puede compartir pasándola dos veces por el mismo torno."
-      ],
-      alternativa: "Si algún día vais a hacer pocos trayectos, el billete sencillo (1,65-1,80€, válido 1h con transbordos) puede salir más barato que el pase de 24h — haced números según cuántos trayectos tengáis ese día.",
-      lineas: [
-        { nombre: 'Línea Roja (Vermelha)', desc: 'Aeropuerto ↔ São Sebastião. La usaréis para ir y volver del aeropuerto (día 1 y día 5).', color: 'bg-red-500' },
-        { nombre: 'Línea Azul (Azul)', desc: 'São Sebastião ↔ Marquês de Pombal (vuestro hotel) ↔ Restauradores ↔ Baixa-Chiado. La línea que más usaréis, conecta el hotel con casi todo.', color: 'bg-blue-500' },
-        { nombre: 'Línea Verde (Verde)', desc: 'Baixa-Chiado ↔ Cais do Sodré (y hacia el norte). La necesitáis para ir a Belém (combinando con el tram) y al Time Out Market.', color: 'bg-green-500' },
-        { nombre: 'Línea Amarilla (Amarela)', desc: 'Rato ↔ Marquês de Pombal. Alternativa si vais desde Príncipe Real/Rato.', color: 'bg-yellow-400' }
-      ],
-      transbordo: "São Sebastião: aquí cambiáis entre la Línea Roja (aeropuerto) y la Línea Azul (hotel). Es un cambio de andén sencillo, 1-2 min.",
-      general: [
-        { k: 'Aeropuerto → hotel', v: 'Línea Roja hasta São Sebastião, cambio a Línea Azul hasta Marquês de Pombal. ~25 min + 5 min a pie' },
-        { k: 'Hotel → aeropuerto (vuelta)', v: 'Mismo trayecto a la inversa. Salir del hotel a las 17:30 para un vuelo a las 20:45 deja margen de sobra' },
-        { k: 'Trayectos sin metro cercano', v: 'Campo de Ourique → Cais do Sodré y Estrela → Cais do Sodré no tienen conexión directa cómoda: mejor taxi/Uber (6-8€, ~10 min) que hacer transbordos largos' },
-        { k: 'De noche', v: 'El metro cierra a la 01:00. Si salís de Bairro Alto o de la cena especial (Alfama alta) después de esa hora o la zona es empinada, mejor taxi/Uber (8-10€) que caminar cuesta arriba' },
-        { k: 'Reservas', v: 'Muchas tascas tradicionales (O Velho Eurico, Tasca do Chico, Tascardoso, A Cevicheria) NO aceptan reserva, van por orden de llegada. Para la cena especial (día 4) sí conviene reservar con antelación' },
-        { k: 'Efectivo', v: 'Llevar algo de efectivo: muchas tascas clásicas de Alfama/Mouraria no aceptan tarjeta' },
-        { k: 'Entradas opcionales', v: 'Castelo São Jorge ~15€ · Interior Jerónimos ~10€ · Torre de Belém ~6€ · Convento do Carmo ~5€ · Gulbenkian ~14€ — todas marcadas como opcionales en el itinerario, decidid sobre la marcha' },
-        { k: 'Siestas', v: 'Marcadas en naranja en la hoja Itinerario: si vais cansados, aprovechad ese hueco; si no, seguid directos al siguiente punto' }
-      ]
-    };
+<script>
+const itineraryData = [
+  {
+    id: "d1",
+    day: "Día 1",
+    date: "Vie 4 Dic",
+    title: "Aterrizaje, Tasca de Barrio y Wonderland",
+    subtitle: "Llegada 20:05 · Noche junto a Marquês de Pombal",
+    stops: [
+      {
+        id: "d1s1",
+        time: "20:40",
+        title: "Aeropuerto Humberto Delgado → Hotel Turim Av. Liberdade",
+        routeTime: "30 min en Metro",
+        cost: "1,72 € (Zapping) + 0,50 € tarjeta",
+        isFree: false,
+        type: "normal",
+        desc: "Comprad la tarjeta Navegante con saldo Zapping en las máquinas del metro. Línea Roja hasta São Sebastião y transbordo a Línea Azul hasta Marquês de Pombal (el hotel está a 2 min a pie). En Uber/Bolt son 18 min (10-14 €).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Humberto+Delgado+Airport+Lisbon&destination=TURIM+Av.+Liberdade+Hotel+Lisbon&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=TURIM+Av.+Liberdade+Hotel+Lisbon"
+      },
+      {
+        id: "d1s2",
+        time: "21:30",
+        title: "Cena auténtica en Rua de Santa Marta",
+        routeTime: "6 min a pie desde el hotel",
+        cost: "14–18 € / pers.",
+        isFree: false,
+        type: "normal",
+        desc: "Evitad los restaurantes caros de la avenida principal y cruzad una calle hacia Rua de Santa Marta. O Cartaxinho abre viernes noche (cierra sábados), ideal para estrenarse con cocina casera portuguesa.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=O+Cartaxinho+Rua+de+Santa+Marta+20+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=O+Cartaxinho+Rua+de+Santa+Marta+20+Lisboa"
+      },
+      {
+        id: "d1s3",
+        time: "22:45",
+        title: "Wonderland Lisboa (Parque Eduardo VII)",
+        routeTime: "8 min a pie",
+        cost: "Gratis (entrada libre)",
+        isFree: true,
+        type: "christmas",
+        desc: "El mercadillo navideño más famoso de Lisboa está justo encima de vuestro hotel y los viernes cierra a medianoche. Noria iluminada, puestos de artesanía, vino caliente y vistas nocturnas hacia el río.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Rua+de+Santa+Marta+20+Lisboa&destination=Parque+Eduardo+VII+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Wonderland+Lisboa+Parque+Eduardo+VII"
+      }
+    ],
+    food: [
+      {
+        name: "O Cartaxinho",
+        zone: "Santa Marta / Av. Liberdade (6 min del hotel)",
+        price: "12–18 €",
+        desc: "Tasca tradicional con paredes de azulejos y raciones enormes de carne a la brasa y bacalao. Abierto viernes hasta las 23:00.",
+        url: "https://www.google.com/maps/search/?api=1&query=O+Cartaxinho+Lisboa"
+      },
+      {
+        name: "A Provinciana",
+        zone: "Restauradores / Baixa Alta",
+        price: "10–15 €",
+        desc: "Casa de comidas diminuta y barata donde cenan locales. Bitoques y filetes de pescada espectaculares (hasta 22:30).",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+A+Provinciana+Lisboa"
+      },
+      {
+        name: "Bar Pavilhão Chinês (Copas)",
+        zone: "Príncipe Real (12 min a pie)",
+        price: "Cóctel/Cerveza 5–10 €",
+        desc: "Antigua tienda de ultramarinos convertida en un bar-museo surrealista lleno de miles de piezas de coleccionismo. Abre hasta la 01:30.",
+        url: "https://www.google.com/maps/search/?api=1&query=Pavilhao+Chines+Lisboa"
+      }
+    ]
+  },
+  {
+    id: "d2",
+    day: "Día 2",
+    date: "Sáb 5 Dic",
+    title: "Rastro, Alfama, Sitios Raros de Baixa y Luces",
+    subtitle: "Miradores gratuitos · Joyas ocultas · Fado local",
+    stops: [
+      {
+        id: "d2s1",
+        time: "09:15",
+        title: "Miradouro da Senhora do Monte (Graça)",
+        routeTime: "25 min Metro/Bus",
+        cost: "1,72 € transporte · Mirador Gratis",
+        isFree: true,
+        type: "normal",
+        desc: "Empezad arriba del todo para hacer todo el día cuesta abajo. Es el mirador gratuito más alto y panorámico de Lisboa, con el Castillo de San Jorge y el estuario del Tajo a vuestros pies.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Miradouro+da+Senhora+do+Monte+Lisboa&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Miradouro+da+Senhora+do+Monte+Lisboa"
+      },
+      {
+        id: "d2s2",
+        time: "10:15",
+        title: "Feira da Ladra (Campo de Santa Clara)",
+        routeTime: "10 min a pie cuesta abajo",
+        cost: "Gratis",
+        isFree: true,
+        type: "secret",
+        desc: "El mercado de pulgas histórico de Lisboa (solo abre martes y sábados). Azulejos antiguos rescatados, vinilos de fado, antigüedades y ambiente castizo detrás del Panteón Nacional.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+da+Senhora+do+Monte+Lisboa&destination=Feira+da+Ladra+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Feira+da+Ladra+Lisboa"
+      },
+      {
+        id: "d2s3",
+        time: "11:30",
+        title: "Alfama, Panda de Bordalo II y Catedral (Sé)",
+        routeTime: "25 min callejeando",
+        cost: "Gratis",
+        isFree: true,
+        type: "secret",
+        desc: "Bajad por São Vicente hacia Portas do Sol y Santa Luzia. Asomaos al patio de la Pousada Alfama (visible gratis desde fuera) para ver el Panda gigante hecho con basura reciclada por Bordalo II. Terminad en la Sé (entrada principal gratis).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Feira+da+Ladra+Lisboa&destination=Se+de+Lisboa&waypoints=Miradouro+das+Portas+do+Sol+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Miradouro+de+Santa+Luzia+Lisboa"
+      },
+      {
+        id: "d2s4",
+        time: "15:15",
+        title: "Trío Secreto: São Domingos + Casa do Alentejo + Hospital de Bonecas",
+        routeTime: "4 min a pie entre cada uno",
+        cost: "Gratis (Museo Muñecas 2 € opc.)",
+        isFree: true,
+        type: "secret",
+        desc: "1) Igreja de São Domingos: quemada en 1959, conserva sus muros carbonizados intactos (gratis). 2) Casa do Alentejo: subid las escaleras sin miedo para ver su patio árabe secreto (gratis). 3) Hospital de Bonecas en Praça da Figueira 7 (museo hasta las 17:00).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Igreja+de+Sao+Domingos+Lisboa&destination=Casa+do+Alentejo+Lisboa&waypoints=Hospital+de+Bonecas+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Igreja+de+Sao+Domingos+Lisboa"
+      },
+      {
+        id: "d2s5",
+        time: "17:15",
+        title: "Rossio Christmas Market + Luces de Baixa y Praça do Comércio",
+        routeTime: "15 min de paseo iluminado",
+        cost: "Gratis",
+        isFree: true,
+        type: "christmas",
+        desc: "Probad una ginjinha en A Ginjinha (~1,80 €), recorred las casetas de madera del mercado navideño de Rossio y bajad a partir de las 17:30 bajo las luces de Rua Augusta hasta el árbol gigante de 30 metros en Praça do Comércio.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+Dom+Pedro+IV+Lisboa&destination=Praca+do+Comercio+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Praca+do+Comercio+Lisboa"
+      },
+      {
+        id: "d2s6",
+        time: "19:30",
+        title: "Chiado iluminado, Bairro Alto y Fado Vadio",
+        routeTime: "15 min subiendo por Rua Garrett",
+        cost: "Gratis (solo consumición)",
+        isFree: true,
+        type: "christmas",
+        desc: "Subid viendo los escaparates navideños de Rua Garrett hasta Bairro Alto para cenar de petiscos y escuchar fado amateur auténtico en Tasca do Chico sin pagar entradas turísticas.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Praca+do+Comercio+Lisboa&destination=Tasca+do+Chico+Bairro+Alto+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Tasca+do+Chico+Bairro+Alto+Lisboa"
+      }
+    ],
+    food: [
+      {
+        name: "Zé dos Cornos",
+        zone: "Mouraria (Comida · ir a las 13:00)",
+        price: "14–18 €",
+        desc: "Tasca castiza y pequeña famosa por su entrecosto (costillas a la brasa) y bacalao asado.",
+        url: "https://www.google.com/maps/search/?api=1&query=Ze+dos+Cornos+Lisboa"
+      },
+      {
+        name: "Zé da Mouraria",
+        zone: "Mouraria (Comida · llevar efectivo)",
+        price: "18–22 €",
+        desc: "Institución lisboeta. Platos gigantescos de bacalao con garbanzos para compartir.",
+        url: "https://www.google.com/maps/search/?api=1&query=Ze+da+Mouraria+Rua+Joao+do+Outeiro+Lisboa"
+      },
+      {
+        name: "O Velho Eurico",
+        zone: "São Cristóvão / Mouraria",
+        price: "20–25 €",
+        desc: "La tasca tradicional de moda entre los jóvenes portugueses. Producto brutal y vino de jarra.",
+        url: "https://www.google.com/maps/search/?api=1&query=O+Velho+Eurico+Lisboa"
+      },
+      {
+        name: "O Trevo / Bifanas do Afonso",
+        zone: "Chiado / Baixa (Bocado rápido barato)",
+        price: "3–6 €",
+        desc: "Las mejores bifanas (bocadillos de cerdo en salsa) de pie en barra con cerveza Imperial.",
+        url: "https://www.google.com/maps/search/?api=1&query=O+Trevo+Praca+Luis+de+Camoes+Lisboa"
+      },
+      {
+        name: "Tasca do Chico & Bar A Capela",
+        zone: "Bairro Alto (Noche: Fado y copas)",
+        price: "Consumición 3–8 €",
+        desc: "En Tasca do Chico cantan fado vadio a oscuras entre fotos antiguas (llegad 19:15). A Capela para tomar copa con buen ambiente local.",
+        url: "https://www.google.com/maps/search/?api=1&query=A+Capela+Rua+da+Atalaia+Lisboa"
+      }
+    ]
+  },
+  {
+    id: "d3",
+    day: "Día 3",
+    date: "Dom 6 Dic",
+    title: "Belém, Mirador Abandonado Monsanto y LX Factory",
+    subtitle: "Clásicos junto al río + El rincón más brutal de Lisboa",
+    stops: [
+      {
+        id: "d3s1",
+        time: "09:00",
+        title: "Ruta rápida a Belém + Pastéis de Belém e Iglesia de los Jerónimos",
+        routeTime: "30 min (Metro + Tren Cais do Sodré)",
+        cost: "~2 € tren · Iglesia Gratis · Pastel 1,40 €",
+        isFree: true,
+        type: "normal",
+        desc: "Entrad a los salones interiores de Pastéis de Belém (menos cola que fuera) y visitad gratis la Iglesia de Santa María de los Jerónimos con las tumbas de Vasco da Gama y Camões.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Pasteis+de+Belem+Lisboa&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Mosteiro+dos+Jeronimos+Lisboa"
+      },
+      {
+        id: "d3s2",
+        time: "11:15",
+        title: "Padrão dos Descobrimentos, Torre de Belém (exterior) y terraza MAAT",
+        routeTime: "20 min paseo junto al Tajo",
+        cost: "Gratis",
+        isFree: true,
+        type: "normal",
+        desc: "Paseo ribereño viendo la Rosa de los Vientos gigante en el suelo, la Torre de Belém desde la orilla (su mejor ángulo) y subiendo gratis al tejado ondulado del museo MAAT.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mosteiro+dos+Jeronimos+Lisboa&destination=Torre+de+Belem+Lisboa&waypoints=Padrao+dos+Descobrimentos+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Torre+de+Belem+Lisboa"
+      },
+      {
+        id: "d3s3",
+        time: "15:00",
+        title: "Panorâmico de Monsanto (El 'Ovni' abandonado)",
+        routeTime: "10 min en Uber/Bolt desde Belém",
+        cost: "Entrada Gratis (~5 € Uber total)",
+        isFree: true,
+        type: "secret",
+        desc: "Antiguo restaurante circular de lujo de 1968 abandonado en lo alto del bosque de Monsanto y convertido en mirador público legal lleno de arte urbano con vistas 360° de infarto (abre hasta las 17:30).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Belem+Lisboa&destination=Panoramico+de+Monsanto+Lisboa&travelmode=driving",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Panoramico+de+Monsanto+Lisboa"
+      },
+      {
+        id: "d3s4",
+        time: "16:30",
+        title: "LX Factory y Librería Ler Devagar (Alcântara)",
+        routeTime: "8 min bajando de Monsanto",
+        cost: "Gratis",
+        isFree: true,
+        type: "christmas",
+        desc: "Antiguo recinto industrial textil bajo el Puente 25 de Abril con murales, luces navideñas y la impresionante librería Ler Devagar entre máquinas de imprenta antiguas.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Panoramico+de+Monsanto+Lisboa&destination=LX+Factory+Lisboa&travelmode=driving",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=LX+Factory+Lisboa"
+      },
+      {
+        id: "d3s5",
+        time: "19:00",
+        title: "Green Street (Rua da Silva) y noche en Santos / Cais do Sodré",
+        routeTime: "12 min en Bus / Tranvía 15E",
+        cost: "1,72 € transporte",
+        isFree: true,
+        type: "secret",
+        desc: "La alternativa encantadora y llena de plantas colgantes a la masificada Pink Street, rodeada de tabernas locales y bares con personalidad.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=LX+Factory+Lisboa&destination=Rua+da+Silva+Lisboa&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Rua+da+Silva+Green+Street+Lisboa"
+      }
+    ],
+    food: [
+      {
+        name: "Pão Pão Queijo Queijo",
+        zone: "Belém (a 2 min de los Jerónimos)",
+        price: "6–10 €",
+        desc: "Favorito de estudiantes y locales en Belém para comer pitas, falafel y bocadillos enormes sin precios inflados para turistas.",
+        url: "https://www.google.com/maps/search/?api=1&query=Pao+Pao+Queijo+Queijo+Belem+Lisboa"
+      },
+      {
+        name: "O Prado / Taberna dos Ferreiros",
+        zone: "Belém residencial / Pedrouços",
+        price: "12–16 €",
+        desc: "Tascas de barrio alejadas un par de calles del río con pescado fresco a la brasa y comida casera portuguesa.",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+O+Prado+Pedroucos+Lisboa"
+      },
+      {
+        name: "50 Maravilhas",
+        zone: "Alcântara (6 min a pie de LX Factory)",
+        price: "14–19 €",
+        desc: "Casa de pasto portuguesa auténtica y muy querida por los locales de Alcântara.",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+50+Maravilhas+Alcantara+Lisboa"
+      },
+      {
+        name: "Pensão Amor (Bar nocturno)",
+        zone: "Cais do Sodré",
+        price: "Copa 6–10 € (Entrada libre dom)",
+        desc: "Antiguo burdel portuario reconvertido en bar bohemio con techos pintados y salas temáticas.",
+        url: "https://www.google.com/maps/search/?api=1&query=Pensao+Amor+Lisboa"
+      }
+    ]
+  },
+  {
+    id: "d4",
+    day: "Día 4",
+    date: "Lun 7 Dic",
+    title: "Príncipe Real, Ferry a Cacilhas y Mercado Local",
+    subtitle: "Cruzar el Tajo por 1,60 € · Muelle del Ginjal · Campo Pequeno",
+    stops: [
+      {
+        id: "d4s1",
+        time: "09:45",
+        title: "Cedro Gigante de Príncipe Real + Mirador São Pedro de Alcântara",
+        routeTime: "15 min a pie desde el hotel",
+        cost: "Gratis",
+        isFree: true,
+        type: "normal",
+        desc: "Pasead bajo el enorme árbol centenario del Jardim do Príncipe Real y asomaos al mirador ajardinado frente a la colina del Castillo.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Miradouro+de+Sao+Pedro+de+Alcantara+Lisboa&waypoints=Jardim+do+Principe+Real+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+do+Principe+Real+Lisboa"
+      },
+      {
+        id: "d4s2",
+        time: "11:00",
+        title: "Pasarela gratuita de Santa Justa y Largo do Carmo",
+        routeTime: "8 min a pie",
+        cost: "Gratis",
+        isFree: true,
+        type: "secret",
+        desc: "Entrad desde Largo do Carmo (detrás de las ruinas góticas) directamente a la pasarela superior del Elevador de Santa Justa sin hacer cola ni pagar billete.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Miradouro+de+Sao+Pedro+de+Alcantara+Lisboa&destination=Largo+do+Carmo+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Largo+do+Carmo+Lisboa"
+      },
+      {
+        id: "d4s3",
+        time: "12:00",
+        title: "Ferry Cais do Sodré → Cacilhas + Paseo Cais do Ginjal",
+        routeTime: "10 min de ferry por el Tajo",
+        cost: "1,60 € (Zapping)",
+        isFree: false,
+        type: "secret",
+        desc: "El mejor 'crucero' de Lisboa cuesta 1,60 €. Al llegar a Cacilhas, caminad por el muelle abandonado del Ginjal bordeando el agua con toda Lisboa y el Puente 25 de Abril enfrente.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cais+do+Sodre+Lisboa&destination=Cais+do+Ginjal+Almada&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Cais+do+Ginjal+Cacilhas"
+      },
+      {
+        id: "d4s4",
+        time: "17:00",
+        title: "Mercado de Natal do Campo Pequeno",
+        routeTime: "Ferry + Metro Línea Amarilla (25 min)",
+        cost: "2 € (incluye 2 € en vales descuento)",
+        isFree: false,
+        type: "christmas",
+        desc: "Mercado navideño cubierto dentro de la espectacular plaza neoárabe de Campo Pequeno (abierto del 5 al 8 de dic hasta las 21:00). Artesanía y gastronomía 100 % portuguesa.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Cais+do+Sodre+Lisboa&destination=Campo+Pequeno+Lisboa&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Campo+Pequeno+Lisboa"
+      }
+    ],
+    food: [
+      {
+        name: "Ponto Final",
+        zone: "Cais do Ginjal, Cacilhas (Abre lunes 12:00)",
+        price: "20–28 €",
+        desc: "Mesas pegadas al río Tajo sin barandilla con vistas épicas. Id a las 12:30 sin reserva para coger sitio.",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Ponto+Final+Cacilhas"
+      },
+      {
+        name: "Cervejaria Farol / Cabrinha",
+        zone: "Rua Cândido dos Reis, Cacilhas",
+        price: "14–20 €",
+        desc: "Marisquerías y tascas locales en la calle peatonal de Cacilhas con pescado a la parrilla a precios portugueses.",
+        url: "https://www.google.com/maps/search/?api=1&query=Rua+Candido+dos+Reis+Cacilhas"
+      },
+      {
+        name: "Cervejaria Roma",
+        zone: "Alvalade (10 min a pie de Campo Pequeno)",
+        price: "15–20 €",
+        desc: "Cervecería lisboeta clásica con cero turistas. Gambas, almejas, pescado y prego no pão.",
+        url: "https://www.google.com/maps/search/?api=1&query=Cervejaria+Roma+Av+de+Roma+Lisboa"
+      },
+      {
+        name: "Café Império / Cervejaria Ramiro",
+        zone: "Almirante Reis (Víspera de festivo)",
+        price: "20–35 €",
+        desc: "Café Império conserva su decoración años 50 intacta con su famoso Bife; Ramiro es el templo lisboeta del marisco.",
+        url: "https://www.google.com/maps/search/?api=1&query=Cafe+Imperio+Lisboa"
+      }
+    ]
+  },
+  {
+    id: "d5",
+    day: "Día 5",
+    date: "Mar 8 Dic",
+    title: "Selva Oculta, Jardines, Belén Barroco y Despedida",
+    subtitle: "Festivo en Portugal · Maletas en hotel · Vuelo 20:45",
+    stops: [
+      {
+        id: "d5s1",
+        time: "09:45",
+        title: "Estufa Fria (Parque Eduardo VII)",
+        routeTime: "10 min a pie desde el hotel",
+        cost: "3,50 € (Parque exterior Gratis)",
+        isFree: false,
+        type: "secret",
+        desc: "Dejad las maletas en consigna del hotel. Subid a este enorme invernadero selvático escondido en una antigua cantera con grutas, lagos y helechos gigantes (abre a las 10:00).",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Estufa+Fria+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Estufa+Fria+Lisboa"
+      },
+      {
+        id: "d5s2",
+        time: "11:15",
+        title: "Jardines de la Fundación Calouste Gulbenkian",
+        routeTime: "12 min a pie",
+        cost: "Gratis",
+        isFree: true,
+        type: "normal",
+        desc: "Un laberinto paisajístico modernista con estanques, tortugas y senderos sobre el agua en pleno corazón local de Lisboa.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Estufa+Fria+Lisboa&destination=Jardim+Fundacao+Calouste+Gulbenkian+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+Fundacao+Calouste+Gulbenkian+Lisboa"
+      },
+      {
+        id: "d5s3",
+        time: "14:45",
+        title: "Belén del s. XVIII en Basílica da Estrela + Jardim da Estrela",
+        routeTime: "8 min a pie desde Campo de Ourique",
+        cost: "Gratis (Basílica y Jardín)",
+        isFree: true,
+        type: "christmas",
+        desc: "Visita muy navideña y local: la monumental Basílica da Estrela con su famoso Belén histórico de corcho y terracota con cientos de figuras, frente al quiosco de hierro del Jardim da Estrela.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Mercado+de+Campo+de+Ourique+Lisboa&destination=Basilica+da+Estrela+Lisboa&travelmode=walking",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Basilica+da+Estrela+Lisboa"
+      },
+      {
+        id: "d5s4",
+        time: "16:30",
+        title: "Pastel de Nata caliente en Manteigaria y últimas luces",
+        routeTime: "15 min hacia Chiado",
+        cost: "1,30 € pastel",
+        isFree: false,
+        type: "christmas",
+        desc: "Despedíos probando el pastel de nata recién horneado cuando suena la campana en Manteigaria mientras se encienden las luces a las 17:30.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Basilica+da+Estrela+Lisboa&destination=Manteigaria+Rua+do+Loreto+Lisboa&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Manteigaria+Rua+do+Loreto+2+Lisboa"
+      },
+      {
+        id: "d5s5",
+        time: "17:45",
+        title: "Recoger maletas en Hotel Turim → Aeropuerto (Vuelo 20:45)",
+        routeTime: "35 min en Metro",
+        cost: "1,72 € (Zapping)",
+        isFree: false,
+        type: "normal",
+        desc: "Recoged equipaje a las 17:45. Metro Marquês de Pombal (Azul) → São Sebastião → Aeroporto (Roja). Llegada al aeropuerto a las 18:20 con margen perfecto.",
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=TURIM+Av.+Liberdade+Hotel+Lisbon&destination=Humberto+Delgado+Airport+Lisbon&travelmode=transit",
+        placeUrl: "https://www.google.com/maps/search/?api=1&query=Humberto+Delgado+Airport+Lisbon"
+      }
+    ],
+    food: [
+      {
+        name: "Mercado de Campo de Ourique",
+        zone: "Campo de Ourique (Abierto en festivo)",
+        price: "12–20 €",
+        desc: "Mercado gastronómico de barrio frecuentado por lisboetas, sin el agobio turístico de Cais do Sodré.",
+        url: "https://www.google.com/maps/search/?api=1&query=Mercado+de+Campo+de+Ourique+Lisboa"
+      },
+      {
+        name: "Restaurante Bonjardim",
+        zone: "Restauradores (junto a Av. Liberdade · Abierto festivo)",
+        price: "12–16 €",
+        desc: "El templo clásico del Frango Assado (pollo al carbón con salsa piri-piri y patatas caseras). Rápido, rico y barato.",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+Bonjardim+Lisboa"
+      },
+      {
+        name: "O Magano",
+        zone: "Campo de Ourique",
+        price: "22–30 €",
+        desc: "Taberna alentejana tradicional muy apreciada por familias locales para comidas especiales.",
+        url: "https://www.google.com/maps/search/?api=1&query=Restaurante+O+Magano+Lisboa"
+      }
+    ]
+  }
+];
 
-    const DAYS = ['VIERNES 4 DICIEMBRE', 'SÁBADO 5 DICIEMBRE', 'DOMINGO 6 DICIEMBRE', 'LUNES 7 DICIEMBRE', 'MARTES 8 DICIEMBRE'];
+let currentDayIdx = 0;
+let currentFilter = "all";
+let completedStops = JSON.parse(localStorage.getItem("lisboa2026_done") || "{}");
 
-    // --- HELPER FUNCTIONS ---
-    const getMapsUrl = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ' Lisbon')}`;
-    
-    const parsePrice = (costStr) => {
-      if (!costStr || costStr === '-' || costStr.toLowerCase().includes('gratis')) return 0;
-      const match = costStr.match(/(\d+(?:[,.]\d+)?)/);
-      if (match) return parseFloat(match[1].replace(',', '.'));
-      return 0;
-    };
+function toggleStop(stopId) {
+  completedStops[stopId] = !completedStops[stopId];
+  localStorage.setItem("lisboa2026_done", JSON.stringify(completedStops));
+  renderAll();
+}
 
-    // --- COMPONENTS ---
+function selectDay(idx) {
+  currentDayIdx = idx;
+  renderAll();
+}
 
-    const TimelineCard = ({ item, index, isFirst, isLast, onMoveUp, onMoveDown, onEdit }) => {
-      const [expanded, setExpanded] = useState(false);
-      
-      const getBgColor = (type) => {
-        if(type === 'free') return 'bg-pastel-green border-green-300';
-        if(type === 'optional') return 'bg-pastel-orange border-orange-300';
-        if(type === 'special') return 'bg-pastel-pink border-pink-300';
-        return 'bg-white border-gray-200';
-      };
+function setFilter(filter, btnEl) {
+  currentFilter = filter;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderStops();
+}
 
-      const renderRestaurants = (comidaStr) => {
-        if (!comidaStr || comidaStr === '-') return null;
-        const options = comidaStr.split('|').map(o => o.trim());
-        return (
-          <div className="mt-3 p-3 bg-gray-50 rounded-md border border-gray-100">
-            <h5 className="text-sm font-semibold text-gray-700 mb-2"><i className="fa-solid fa-utensils mr-2"></i>Dónde comer aquí:</h5>
-            <ul className="space-y-2">
-              {options.map((opt, i) => {
-                const parts = opt.split('–').map(p => p.trim());
-                const name = parts[0];
-                return (
-                  <li key={i} className="text-sm">
-                    <a href={getMapsUrl(name)} target="_blank" className="font-medium text-azulejo-600 hover:underline mr-1">{name}</a>
-                    {parts.slice(1).join(' – ')}
-                  </li>
-                );
-              })}
-            </ul>
+function renderTabs() {
+  const tabsEl = document.getElementById("dayTabs");
+  tabsEl.innerHTML = itineraryData.map((d, idx) => `
+    <button class="day-tab ${idx === currentDayIdx ? "active" : ""}" onclick="selectDay(${idx})">
+      <span class="d-num">${d.day}</span>
+      <span class="d-date">${d.date}</span>
+    </button>
+  `).join("");
+}
+
+function renderSummary() {
+  const day = itineraryData[currentDayIdx];
+  const doneCount = day.stops.filter(s => completedStops[s.id]).length;
+  document.getElementById("daySummary").innerHTML = `
+    <div class="summary-title">
+      <h2>${day.date}: ${day.title}</h2>
+      <p>${day.subtitle}</p>
+    </div>
+    <div class="progress-pill">✓ ${doneCount} / ${day.stops.length} completados</div>
+  `;
+}
+
+function renderStops() {
+  const day = itineraryData[currentDayIdx];
+  const filtered = day.stops.filter(s => {
+    if (currentFilter === "free") return s.isFree;
+    if (currentFilter === "secret") return s.type === "secret";
+    if (currentFilter === "christmas") return s.type === "christmas";
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    document.getElementById("stopsList").innerHTML = `<div class="stop-card"><p class="stop-desc">No hay paradas con este filtro en este día. Pulsa "Todo el día" para ver la ruta completa.</p></div>`;
+    return;
+  }
+
+  document.getElementById("stopsList").innerHTML = filtered.map(s => {
+    const isDone = !!completedStops[s.id];
+    const cardTypeClass = s.type === "christmas" ? "christmas" : (s.type === "secret" ? "secret" : "");
+    return `
+      <div class="stop-card ${cardTypeClass} ${isDone ? "done" : ""}">
+        <div class="stop-header">
+          <div>
+            <span class="time-badge">🕒 ${s.time}</span>
+            <div class="stop-title">${s.title}</div>
           </div>
-        );
-      };
-
-      return (
-        <div className={`card-enter relative flex flex-col md:flex-row gap-4 p-4 mb-4 rounded-xl shadow-sm border ${getBgColor(item.type)} transition-all duration-200`}>
-          <div className="flex flex-col items-center justify-between md:w-24 shrink-0 border-b md:border-b-0 md:border-r border-gray-300 pb-3 md:pb-0 md:pr-4">
-            <div className="text-lg font-bold text-gray-800">{item.hora}</div>
-            <div className="flex gap-2 mt-2">
-              <button onClick={() => onMoveUp(index)} disabled={isFirst} className="text-gray-400 hover:text-gray-700 disabled:opacity-30"><i className="fa-solid fa-chevron-up"></i></button>
-              <button onClick={() => onMoveDown(index)} disabled={isLast} className="text-gray-400 hover:text-gray-700 disabled:opacity-30"><i className="fa-solid fa-chevron-down"></i></button>
-            </div>
-          </div>
-          
-          <div className="flex-grow cursor-pointer" onClick={() => setExpanded(!expanded)}>
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                  {item.actividad}
-                  <a href={getMapsUrl(item.actividad)} target="_blank" onClick={e => e.stopPropagation()} className="text-azulejo-500 hover:text-azulejo-900 text-sm" title="Abrir en Google Maps">
-                    <i className="fa-solid fa-map-location-dot"></i>
-                  </a>
-                </h3>
-                <p className="text-sm font-medium text-gray-600 mt-1"><i className="fa-solid fa-location-dot mr-1"></i> {item.zona}</p>
-                <p className="text-gray-700 mt-2">{item.detalle}</p>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200">
-                  {item.coste}
-                </span>
-                <button onClick={(e) => { e.stopPropagation(); onEdit(item); }} className="text-gray-400 hover:text-terra-600 transition-colors">
-                  <i className="fa-solid fa-pen-to-square"></i> Editar
-                </button>
-              </div>
-            </div>
-
-            {expanded && (
-              <div className="mt-4 pt-4 border-t border-gray-200/50">
-                <p className="text-sm text-gray-800 mb-2"><strong><i className="fa-solid fa-train-subway mr-1"></i> Cómo llegar:</strong> {item.transporte}</p>
-                {renderRestaurants(item.comida)}
-              </div>
-            )}
-            
-            {!expanded && (
-              <div className="mt-2 text-xs text-gray-400 text-center">
-                Click para {item.comida !== '-' ? 'ver restaurantes y ' : ''}detalles de transporte <i className="fa-solid fa-chevron-down"></i>
-              </div>
-            )}
-          </div>
+          <button class="check-btn" onclick="toggleStop('${s.id}')" title="Marcar como visitado">
+            ${isDone ? "✓" : ""}
+          </button>
         </div>
-      );
-    };
-
-    const App = () => {
-      const [itinerary, setItinerary] = useState(initialItinerary);
-      const [activeTab, setActiveTab] = useState('itinerary');
-      const [activeDay, setActiveDay] = useState(DAYS[0]);
-      
-      // Editor Modal State
-      const [editingItem, setEditingItem] = useState(null);
-      const [editForm, setEditForm] = useState({});
-
-      // Filters State for Restaurants
-      const [resFilters, setResFilters] = useState({ zona: '', momento: '', tipo: '' });
-
-      // Budget Calculation
-      const liveBudget = useMemo(() => {
-        return itinerary.reduce((acc, curr) => acc + parsePrice(curr.coste), 0).toFixed(2);
-      }, [itinerary]);
-
-      // Actions
-      const handleMove = (index, direction) => {
-        const dayItems = itinerary.filter(i => i.day === activeDay);
-        const allOther = itinerary.filter(i => i.day !== activeDay);
-        
-        if (direction === 'up' && index > 0) {
-          const temp = dayItems[index];
-          dayItems[index] = dayItems[index - 1];
-          dayItems[index - 1] = temp;
-        } else if (direction === 'down' && index < dayItems.length - 1) {
-          const temp = dayItems[index];
-          dayItems[index] = dayItems[index + 1];
-          dayItems[index + 1] = temp;
-        }
-        
-        setItinerary([...allOther, ...dayItems].sort((a,b) => {
-           let da = DAYS.indexOf(a.day), db = DAYS.indexOf(b.day);
-           if(da !== db) return da - db;
-           return a.hora.localeCompare(b.hora);
-        }));
-      };
-
-      const handleSaveEdit = () => {
-        if(editForm.id) {
-          setItinerary(itinerary.map(i => i.id === editForm.id ? editForm : i));
-        } else {
-          // New Stop
-          setItinerary([...itinerary, { ...editForm, id: Date.now().toString(), day: activeDay }]);
-        }
-        setEditingItem(null);
-      };
-
-      // Filtered Restaurants
-      const zonas = [...new Set(restaurantList.map(r => r.zona))].filter(Boolean);
-      const momentos = [...new Set(restaurantList.map(r => r.momento))].filter(Boolean);
-      const tipos = [...new Set(restaurantList.map(r => r.tipo))].filter(Boolean);
-
-      const filteredRestaurants = restaurantList.filter(r => {
-        return (resFilters.zona === '' || r.zona === resFilters.zona) &&
-               (resFilters.momento === '' || r.momento === resFilters.momento) &&
-               (resFilters.tipo === '' || r.tipo === resFilters.tipo);
-      });
-
-      return (
-        <div className="min-h-screen pb-20">
-          {/* Header */}
-          <header className="bg-azulejo-900 text-white p-5 sticky top-0 z-40 shadow-md">
-            <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-              <div>
-                <h1 className="text-2xl font-bold tracking-wide"><i className="fa-solid fa-tram"></i> Lisboa: 4 al 8 Dic</h1>
-                <p className="text-azulejo-100 text-sm">Tu itinerario interactivo y 100% editable</p>
-              </div>
-              <div className="bg-white/10 px-4 py-2 rounded-lg flex items-center gap-3 backdrop-blur-sm">
-                <i className="fa-solid fa-wallet text-terra-500 text-xl"></i>
-                <div>
-                  <div className="text-xs text-azulejo-100 uppercase font-semibold">Presupuesto Aprox.</div>
-                  <div className="text-xl font-bold font-mono">~{liveBudget} €</div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Main Tabs */}
-            <div className="max-w-4xl mx-auto mt-6 flex gap-1 overflow-x-auto pb-1">
-              {[
-                { id: 'itinerary', icon: 'fa-map', label: 'Itinerario' },
-                { id: 'restaurants', icon: 'fa-utensils', label: 'Dónde Comer' },
-                { id: 'notes', icon: 'fa-book', label: 'Guía & Transporte' }
-              ].map(t => (
-                <button 
-                  key={t.id} 
-                  onClick={() => setActiveTab(t.id)}
-                  className={`px-5 py-2 rounded-t-lg font-medium whitespace-nowrap transition-colors ${activeTab === t.id ? 'bg-white text-azulejo-900' : 'bg-azulejo-600/50 hover:bg-azulejo-600 text-white'}`}
-                >
-                  <i className={`fa-solid ${t.icon} mr-2`}></i> {t.label}
-                </button>
-              ))}
-            </div>
-          </header>
-
-          <main className="max-w-4xl mx-auto p-4 mt-4">
-            
-            {/* ITINERARY TAB */}
-            {activeTab === 'itinerary' && (
-              <div>
-                {/* Day Tabs */}
-                <div className="flex gap-2 overflow-x-auto pb-4 mb-4 border-b border-gray-200 hide-scrollbar">
-                  {DAYS.map((day, i) => (
-                    <button 
-                      key={day} 
-                      onClick={() => setActiveDay(day)}
-                      className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-shadow ${activeDay === day ? 'bg-terra-500 text-white shadow-md' : 'bg-gray-200 text-gray-600 hover:bg-gray-300'}`}
-                    >
-                      {['Viernes 4', 'Sábado 5', 'Domingo 6', 'Lunes 7', 'Martes 8'][i]}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Timeline */}
-                <div className="space-y-4">
-                  <div className="text-sm font-semibold text-gray-500 mb-4 px-2 uppercase tracking-widest">{activeDay}</div>
-                  
-                  {itinerary.filter(i => i.day === activeDay).map((item, index, arr) => (
-                    <TimelineCard 
-                      key={item.id} 
-                      item={item} 
-                      index={index} 
-                      isFirst={index === 0} 
-                      isLast={index === arr.length - 1} 
-                      onMoveUp={(idx) => handleMove(idx, 'up')}
-                      onMoveDown={(idx) => handleMove(idx, 'down')}
-                      onEdit={(itm) => { setEditingItem('edit'); setEditForm(itm); }}
-                    />
-                  ))}
-
-                  <button 
-                    onClick={() => { setEditingItem('add'); setEditForm({ hora: '12:00', actividad: '', zona: '', transporte: '-', detalle: '', coste: '0€', comida: '-', type: 'default' }); }}
-                    className="w-full py-4 border-2 border-dashed border-gray-300 rounded-xl text-gray-500 hover:border-terra-500 hover:text-terra-600 transition-colors font-medium"
-                  >
-                    <i className="fa-solid fa-plus mr-2"></i> Añadir Parada
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* RESTAURANTS TAB */}
-            {activeTab === 'restaurants' && (
-              <div className="space-y-6 card-enter">
-                <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
-                  <h2 className="text-lg font-bold text-gray-800 mb-4"><i className="fa-solid fa-filter text-terra-500 mr-2"></i> Filtra opciones gastronómicas</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <select className="p-2 border rounded-md w-full bg-gray-50" value={resFilters.zona} onChange={e => setResFilters({...resFilters, zona: e.target.value})}>
-                      <option value="">Todas las zonas</option>
-                      {zonas.map(z => <option key={z} value={z}>{z}</option>)}
-                    </select>
-                    <select className="p-2 border rounded-md w-full bg-gray-50" value={resFilters.momento} onChange={e => setResFilters({...resFilters, momento: e.target.value})}>
-                      <option value="">Cualquier momento</option>
-                      {momentos.map(m => <option key={m} value={m}>{m}</option>)}
-                    </select>
-                    <select className="p-2 border rounded-md w-full bg-gray-50" value={resFilters.tipo} onChange={e => setResFilters({...resFilters, tipo: e.target.value})}>
-                      <option value="">Cualquier tipo de comida</option>
-                      {tipos.map(t => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filteredRestaurants.map((r, i) => (
-                    <div key={i} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-bold text-lg text-azulejo-900">
-                          {r.nombre} 
-                          <a href={getMapsUrl(r.nombre)} target="_blank" className="ml-2 text-azulejo-500 hover:text-azulejo-900"><i className="fa-solid fa-map-location-dot"></i></a>
-                        </h3>
-                        <span className="text-xs font-semibold bg-gray-100 px-2 py-1 rounded text-gray-600 whitespace-nowrap">{r.precio}</span>
-                      </div>
-                      <p className="text-sm font-medium text-gray-500 mb-2">{r.tipo} • {r.zona}</p>
-                      <p className="text-sm text-gray-700 bg-orange-50 p-2 rounded"><i className="fa-solid fa-star text-orange-400 mr-1 text-xs"></i> {r.quePedir}</p>
-                    </div>
-                  ))}
-                  {filteredRestaurants.length === 0 && (
-                    <p className="text-gray-500 col-span-2 text-center py-8">No hay opciones para estos filtros.</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* NOTES & TRANSPORT TAB */}
-            {activeTab === 'notes' && (
-              <div className="space-y-6 card-enter">
-                
-                {/* Metros */}
-                <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                  <h2 className="text-xl font-bold text-gray-800 mb-4"><i className="fa-solid fa-train-subway text-azulejo-600 mr-2"></i> Líneas de Metro que vais a usar</h2>
-                  <div className="space-y-3 mb-4">
-                    {notasData.lineas.map((l, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <div className={`w-4 h-4 rounded-full mt-1 shrink-0 ${l.color}`}></div>
-                        <div>
-                          <strong className="text-gray-900 block">{l.nombre}</strong>
-                          <span className="text-gray-600 text-sm">{l.desc}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="bg-yellow-50 border-l-4 border-yellow-400 p-3 text-sm text-yellow-800">
-                    <strong>Transbordo clave:</strong> {notasData.transbordo}
-                  </div>
-                </section>
-
-                {/* Viva Viagem */}
-                <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                  <h2 className="text-xl font-bold text-gray-800 mb-4"><i className="fa-solid fa-ticket text-terra-500 mr-2"></i> Cómo comprar el pase Navegante 24h</h2>
-                  <ol className="list-decimal list-outside ml-5 space-y-2 text-gray-700 text-sm">
-                    {notasData.maquina.map((paso, i) => (
-                      <li key={i} className="pl-1">{paso}</li>
-                    ))}
-                  </ol>
-                  <div className="mt-4 bg-gray-100 p-3 rounded text-sm text-gray-600">
-                    <strong>Alternativa:</strong> {notasData.alternativa}
-                  </div>
-                </section>
-
-                {/* General Notes */}
-                <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                  <h2 className="text-xl font-bold text-gray-800 mb-4"><i className="fa-solid fa-circle-info text-azulejo-600 mr-2"></i> Notas Prácticas Generales</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {notasData.general.map((n, i) => (
-                      <div key={i} className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <h4 className="font-bold text-gray-800 text-sm mb-1">{n.k}</h4>
-                        <p className="text-sm text-gray-600">{n.v}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              </div>
-            )}
-          </main>
-
-          {/* EDIT MODAL */}
-          {editingItem && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-                <div className="bg-azulejo-900 text-white p-4 font-bold flex justify-between items-center">
-                  {editingItem === 'edit' ? 'Editar Parada' : 'Nueva Parada'}
-                  <button onClick={() => setEditingItem(null)} className="text-white hover:text-gray-300"><i className="fa-solid fa-xmark"></i></button>
-                </div>
-                <div className="p-5 overflow-y-auto space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">Hora</label>
-                      <input type="text" className="w-full border rounded p-2 text-sm" value={editForm.hora} onChange={e => setEditForm({...editForm, hora: e.target.value})} />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">Color / Tipo</label>
-                      <select className="w-full border rounded p-2 text-sm" value={editForm.type} onChange={e => setEditForm({...editForm, type: e.target.value})}>
-                        <option value="default">Normal (Blanco)</option>
-                        <option value="free">Gratis (Verde)</option>
-                        <option value="optional">Opcional (Naranja)</option>
-                        <option value="special">Especial (Rosa)</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">Actividad / Lugar</label>
-                    <input type="text" className="w-full border rounded p-2 text-sm" value={editForm.actividad} onChange={e => setEditForm({...editForm, actividad: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">Zona</label>
-                    <input type="text" className="w-full border rounded p-2 text-sm" value={editForm.zona} onChange={e => setEditForm({...editForm, zona: e.target.value})} />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">Detalle</label>
-                    <textarea className="w-full border rounded p-2 text-sm" rows="2" value={editForm.detalle} onChange={e => setEditForm({...editForm, detalle: e.target.value})}></textarea>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">Cómo llegar (Transporte)</label>
-                    <textarea className="w-full border rounded p-2 text-sm" rows="2" value={editForm.transporte} onChange={e => setEditForm({...editForm, transporte: e.target.value})}></textarea>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">Coste</label>
-                      <input type="text" className="w-full border rounded p-2 text-sm" value={editForm.coste} onChange={e => setEditForm({...editForm, coste: e.target.value})} />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">Dónde comer (separar con "|")</label>
-                      <input type="text" className="w-full border rounded p-2 text-sm" value={editForm.comida} onChange={e => setEditForm({...editForm, comida: e.target.value})} />
-                    </div>
-                  </div>
-                </div>
-                <div className="p-4 bg-gray-50 border-t flex justify-end gap-3">
-                  <button onClick={() => setEditingItem(null)} className="px-4 py-2 text-gray-600 hover:text-gray-900 font-medium">Cancelar</button>
-                  <button onClick={handleSaveEdit} className="px-4 py-2 bg-terra-500 hover:bg-terra-600 text-white font-bold rounded-lg shadow-sm">Guardar</button>
-                </div>
-              </div>
-            </div>
-          )}
+        <div class="tags-row">
+          <span class="tag tag-route">🚶/🚇 ${s.routeTime}</span>
+          <span class="tag ${s.isFree ? "tag-free" : "tag-cost"}">💶 ${s.cost}</span>
+          ${s.type === "christmas" ? `<span class="tag tag-xmas">🎄 Plan Navideño</span>` : ""}
+          ${s.type === "secret" ? `<span class="tag tag-secret">✨ Sitio Curioso</span>` : ""}
         </div>
-      );
-    }
+        <p class="stop-desc">${s.desc}</p>
+        <div class="btn-row">
+          <a class="map-link" href="${s.routeUrl}" target="_blank" rel="noopener">🧭 Cómo llegar (Ruta Maps)</a>
+          <a class="map-link secondary" href="${s.placeUrl}" target="_blank" rel="noopener">📍 Ver ubicación</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
-  </script>
+function renderFood() {
+  const day = itineraryData[currentDayIdx];
+  document.getElementById("foodList").innerHTML = `
+    <div class="food-section">
+      <h3>🍷 Tascas y Bares Locales Recomendados (${day.date})</h3>
+      ${day.food.map(f => `
+        <div class="food-card">
+          <div class="food-top">
+            <span class="food-name">${f.name}</span>
+            <span class="food-price">${f.price}</span>
+          </div>
+          <div class="food-zone">📍 ${f.zone}</div>
+          <p class="food-desc">${f.desc}</p>
+          <a class="map-link secondary" href="${f.url}" target="_blank" rel="noopener">🍴 Abrir en Google Maps</a>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderTabs();
+  renderSummary();
+  renderStops();
+  renderFood();
+}
+
+renderAll();
+</script>
 </body>
 </html>
